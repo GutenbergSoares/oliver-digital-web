@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fontanería y Reformas Pucela | Servicio 24h en Valladolid</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1c1917; background: #ffffff; line-height: 1.6; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+        .urgent-bar { background: #ea580c; color: #ffffff; font-weight: 700; font-size: 0.88rem; padding: 9px 0; text-align: center; }
+        header { background: #1c1917; color: #ffffff; position: sticky; top: 0; z-index: 20; }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+        .logo { font-size: 1.3rem; font-weight: 900; color: #ffffff; text-decoration: none; letter-spacing: -0.5px; }
+        .logo span { color: #fb923c; }
+        .nav-links { display: flex; gap: 22px; align-items: center; }
+        .nav-links a { color: #d6d3d1; text-decoration: none; font-size: 0.95rem; }
+        .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 800; text-decoration: none; }
+        .btn-orange { background: #ea580c; color: #ffffff !important; }
+        .btn-orange:hover { background: #c2410c; }
+        .btn-dark { background: #292524; color: #ffffff; }
+
+        /* Hero */
+        .hero { background: #fafaf9; padding: 64px 0; border-bottom: 1px solid #e7e5e4; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+        .tag { display: inline-block; background: #ffedd5; color: #c2410c; font-weight: 800; font-size: 0.8rem; padding: 5px 12px; border-radius: 6px; margin-bottom: 14px; text-transform: uppercase; }
+        .hero h1 { font-size: clamp(2rem, 3.8vw, 2.9rem); line-height: 1.15; margin-bottom: 16px; }
+        .hero p { color: #57534e; font-size: 1.06rem; margin-bottom: 24px; }
+        .hero-img { width: 100%; height: 380px; object-fit: cover; border-radius: 16px; box-shadow: 0 18px 36px rgba(28, 25, 23, 0.14); }
+
+        /* Servicios */
+        .section { padding: 72px 0; }
+        .section-dark { background: #1c1917; color: #ffffff; }
+        .title-box { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+        .title-box h2 { font-size: 2rem; margin-bottom: 10px; }
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .card { border: 1px solid #e7e5e4; border-radius: 14px; overflow: hidden; background: #ffffff; }
+        .card img { width: 100%; height: 190px; object-fit: cover; }
+        .card-body { padding: 22px; }
+        .card-body h3 { color: #9a3412; margin-bottom: 8px; }
+        .card-body p { color: #57534e; font-size: 0.94rem; }
+
+        /* Garantías */
+        .guarantees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .g-box { background: #292524; padding: 26px; border-radius: 14px; border-left: 4px solid #ea580c; }
+        .g-box h3 { color: #fb923c; margin-bottom: 8px; }
+        .g-box p { color: #d6d3d1; font-size: 0.94rem; }
+
+        .cta-box { background: #ea580c; color: #ffffff; border-radius: 18px; padding: 46px 28px; text-align: center; }
+        .cta-box h2 { font-size: 1.9rem; margin-bottom: 10px; }
+        .cta-box p { max-width: 580px; margin: 0 auto 24px; }
+
+        footer { background: #0c0a09; color: #a8a29e; padding: 32px 0; text-align: center; font-size: 0.9rem; }
+
+        @media (max-width: 860px) {
+          .hero-grid, .cards, .guarantees { grid-template-columns: 1fr; }
+          .nav-links a:not(.btn) { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="urgent-bar">
+    🛠️ Urgencias de fontanería en menos de 45 min en Valladolid y Laguna de Duero
+</div>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">Reformas<span>Pucela</span></a>
+        <nav class="nav-links">
+            <a href="#servicios">Servicios</a>
+            <a href="#garantias">Garantías</a>
+            <a href="#presupuesto" class="btn btn-orange">Pedir presupuesto WhatsApp</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="tag">Fontanería · Calefacción · Reformas de Baño</span>
+            <h1>Soluciones rápidas y reformas con presupuesto cerrado</h1>
+            <p>Envíanos una foto de la avería o del baño que quieres reformar por WhatsApp y te damos valoración clara en menos de 24 horas.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="#presupuesto" class="btn btn-orange">Enviar foto por WhatsApp</a>
+                <a href="#servicios" class="btn btn-dark">Ver servicios</a>
+            </div>
+        </div>
+        <img class="hero-img" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Reforma moderna de cuarto de baño" />
+    </div>
+</section>
+
+<section id="servicios" class="section">
+    <div class="container">
+        <div class="title-box">
+            <h2>Servicios principales</h2>
+            <p style="color:#57534e;">Instaladores autorizados para viviendas, locales y comunidades de vecinos.</p>
+        </div>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="Reparación de fontanería" />
+                <div class="card-body">
+                    <h3>Fontanería y Fugas 24h</h3>
+                    <p>Detección y reparación de fugas, grifería, cisternas, desatascos y cambio de tuberías.</p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80" alt="Cambio de bañera por ducha" />
+                <div class="card-body">
+                    <h3>Bañera por Plato de Ducha</h3>
+                    <p>Obra limpia en 48 horas con mampara, grifería termostática y materiales de primera calidad.</p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Calderas y calefacción" />
+                <div class="card-body">
+                    <h3>Calderas y Radiadores</h3>
+                    <p>Instalación, purgado y mantenimiento de calefacción para reducir el consumo en invierno.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="garantias" class="section section-dark">
+    <div class="container">
+        <div class="title-box">
+            <h2>Por qué nos eligen nuestros clientes</h2>
+        </div>
+        <div class="guarantees">
+            <div class="g-box">
+                <h3>Presupuesto por escrito</h3>
+                <p>Sabes exactamente cuánto cuesta el trabajo antes de empezar, sin sorpresas finales.</p>
+            </div>
+            <div class="g-box">
+                <h3>Limpieza y puntualidad</h3>
+                <p>Protegemos tu vivienda durante la obra y dejamos todo recogido al terminar.</p>
+            </div>
+            <div class="g-box">
+                <h3>Garantía de instalación</h3>
+                <p>Todos nuestros trabajos cuentan con factura y garantía profesional.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="presupuesto" class="section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>¿Quieres una web profesional como esta para tu empresa?</h2>
+            <p>Adaptamos el diseño, las fotos y los botones de contacto a tu negocio.</p>
+            <a href="../index.html#contacto" target="_top" class="btn btn-dark">Solicitar mi web ahora</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>Ejemplo de diseño web realizado por <strong>Oliver Digital Web</strong> · Modelo demostrativo para servicios y reformas.</p>
+    </div>
+</footer>
+</body>
+</html>

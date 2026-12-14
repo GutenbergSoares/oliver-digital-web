@@ -3,414 +3,196 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ejemplos Antes y Después | Oliver Digital Web</title>
-    <meta name="description" content="Compara en tiempo real cómo cambia una web antigua frente a una web moderna, rápida y adaptada al móvil." />
-    <link rel="stylesheet" href="estilo.css" />
+    <title>Demostraciones Completas Antes y Después | Oliver Digital Web</title>
     <style>
-        /* Estilos exclusivos para las demos interactivas */
-        .demo-toolbar {
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          background-color: #0b1120;
+          color: #f8fafc;
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        /* Barra superior de control */
+        .viewer-bar {
+          background-color: #0b1120;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+          padding: 10px 16px;
           display: flex;
           justify-content: space-between;
           align-items: center;
           flex-wrap: wrap;
-          gap: 12px;
-          margin-bottom: 18px;
+          gap: 10px;
+          z-index: 100;
         }
 
-        .toggle-group {
-          display: inline-flex;
-          background-color: var(--bg);
-          padding: 4px;
-          border-radius: 10px;
-          border: 1px solid var(--border);
+        .brand-back {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+          color: #f8fafc;
+          font-weight: 800;
+          font-size: 0.95rem;
         }
 
-        .toggle-btn {
-          padding: 8px 16px;
-          border: none;
-          border-radius: 8px;
-          font-weight: 700;
-          font-size: 0.85rem;
-          cursor: pointer;
-          background: transparent;
-          color: var(--muted);
-          transition: all 0.2s ease;
-        }
+        .brand-back span { color: #38bdf8; }
 
-        .toggle-btn.active-bad {
-          background-color: rgba(239, 68, 68, 0.2);
-          color: #fca5a5;
-        }
-
-        .toggle-btn.active-good {
-          background-color: var(--primary);
-          color: #052e16;
-        }
-
-        .browser-frame {
-          border-radius: 14px;
-          overflow: hidden;
-          border: 1px solid var(--border);
-          background-color: #0f172a;
-          transition: all 0.25s ease;
-        }
-
-        .browser-top {
+        .controls-group {
           display: flex;
           align-items: center;
           gap: 8px;
-          padding: 10px 14px;
-          background-color: #0b1120;
-          border-bottom: 1px solid var(--border);
-          font-family: monospace;
-          font-size: 0.8rem;
+          flex-wrap: wrap;
         }
 
-        .dots {
-          display: flex;
-          gap: 5px;
-        }
-
-        .dots span {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          background-color: #475569;
-        }
-
-        /* Simulación Web Antigua / Mala */
-        .sim-bad {
-          background-color: #e5e7eb;
-          color: #1f2937;
-          font-family: "Times New Roman", serif;
-          padding: 20px;
-        }
-
-        .sim-bad-header {
-          background-color: #1e3a8a;
-          color: #facc15;
-          padding: 10px;
-          text-align: center;
-          font-size: 13px;
-          font-weight: bold;
-          letter-spacing: 1px;
-        }
-
-        .sim-bad-menu {
-          background-color: #9ca3af;
-          padding: 4px;
-          font-size: 10px;
-          color: #111827;
-          white-space: nowrap;
-          overflow: hidden;
-        }
-
-        .sim-bad-content {
-          padding: 14px 6px;
-          font-size: 11px;
-          line-height: 1.3;
-        }
-
-        .sim-bad-table {
-          width: 100%;
-          border: 1px solid #6b7280;
-          border-collapse: collapse;
-          margin-top: 10px;
-          font-size: 10px;
-        }
-
-        .sim-bad-table td {
-          border: 1px solid #6b7280;
-          padding: 5px;
-        }
-
-        /* Simulación Web Moderna / Responsiva */
-        .sim-good {
-          background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-          color: #f8fafc;
-          padding: 28px 24px;
-        }
-
-        .sim-good-nav {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 24px;
-          padding-bottom: 12px;
-          border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-        }
-
-        .sim-good-brand {
-          font-weight: 800;
-          font-size: 1.05rem;
-        }
-
-        .sim-good-pill {
-          background-color: rgba(56, 189, 248, 0.15);
-          color: #38bdf8;
-          padding: 4px 10px;
-          border-radius: 999px;
-          font-size: 0.78rem;
-          font-weight: 600;
-        }
-
-        .sim-good-hero h4 {
-          font-size: 1.45rem;
-          line-height: 1.2;
-          margin-bottom: 10px;
-        }
-
-        .sim-good-hero p {
-          color: #cbd5e1;
-          font-size: 0.94rem;
-          margin-bottom: 18px;
-          max-width: 560px;
-        }
-
-        .sim-good-features {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-          margin-top: 20px;
-        }
-
-        .sim-mini-card {
-          background-color: rgba(15, 23, 42, 0.7);
-          border: 1px solid rgba(148, 163, 184, 0.16);
+        .pill-switch {
+          display: inline-flex;
+          background-color: #162033;
+          padding: 3px;
           border-radius: 10px;
-          padding: 12px;
-          font-size: 0.84rem;
+          border: 1px solid rgba(148, 163, 184, 0.2);
         }
 
-        .sim-mini-card strong {
-          display: block;
-          color: #38bdf8;
-          margin-bottom: 4px;
+        .pill-btn {
+          border: none;
+          background: transparent;
+          color: #94a3b8;
+          padding: 6px 12px;
+          border-radius: 7px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.15s ease;
         }
 
-        .hidden {
-          display: none !important;
+        .pill-btn:hover { color: #ffffff; }
+        .pill-btn.active { background-color: #38bdf8; color: #082f49; }
+        .pill-btn.active-bad { background-color: #ef4444; color: #ffffff; }
+        .pill-btn.active-good { background-color: #22c55e; color: #052e16; }
+
+        .cta-mini {
+          background-color: #22c55e;
+          color: #052e16;
+          text-decoration: none;
+          font-weight: 800;
+          font-size: 0.82rem;
+          padding: 7px 14px;
+          border-radius: 8px;
         }
 
-        @media (max-width: 720px) {
-          .sim-good-features {
-            grid-template-columns: 1fr;
-          }
+        /* Área de visualización de página completa */
+        .stage {
+          flex: 1;
+          background-color: #1e293b;
+          display: flex;
+          justify-content: center;
+          align-items: stretch;
+          overflow: hidden;
+          padding: 0;
+        }
+
+        .stage.mobile-mode {
+          padding: 16px;
+        }
+
+        iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
+          background-color: #ffffff;
+          transition: width 0.25s ease, border-radius 0.25s ease;
+        }
+
+        .stage.mobile-mode iframe {
+          width: 390px;
+          max-width: 100%;
+          border-radius: 24px;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+          border: 6px solid #0f172a;
+        }
+
+        @media (max-width: 768px) {
+          .device-switch { display: none; }
+          .viewer-bar { justify-content: center; }
         }
     </style>
 </head>
-<body id="top">
+<body>
 
-<header class="header">
-    <div class="container nav">
-        <a href="index.html" class="logo">Oliver <span>Digital Web</span></a>
+<header class="viewer-bar">
+    <a href="index.html" class="brand-back">← Oliver <span>Digital Web</span></a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
-            ☰
-        </button>
+    <div class="controls-group">
+        <!-- Flag Caso 1 / Caso 2 -->
+        <div class="pill-switch" aria-label="Seleccionar caso">
+            <button type="button" class="pill-btn active" data-case="dentista">Caso 1: Clínica Dental</button>
+            <button type="button" class="pill-btn" data-case="fontanero">Caso 2: Fontanero y Reformas</button>
+        </div>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="index.html">Inicio</a>
-            <a href="index.html#servicios">Servicios</a>
-            <a href="index.html#planes">Planes</a>
-            <a href="index.html#contacto" class="btn btn-primary">Pedir propuesta</a>
-        </nav>
+        <!-- Flag Antes / Después -->
+        <div class="pill-switch" aria-label="Seleccionar Antes o Después">
+            <button type="button" class="pill-btn" data-state="antes">Antes (Antigua)</button>
+            <button type="button" class="pill-btn active-good" data-state="depois">Después (Profesional)</button>
+        </div>
+
+        <!-- Vista Escritorio / Móvil -->
+        <div class="pill-switch device-switch" aria-label="Cambiar dispositivo">
+            <button type="button" class="pill-btn active" data-device="desktop">💻 Escritorio</button>
+            <button type="button" class="pill-btn" data-device="mobile">📱 Móvil</button>
+        </div>
     </div>
+
+    <a href="index.html#contacto" class="cta-mini">Quiero una web así</a>
 </header>
 
-<main>
-    <section class="hero" style="padding-bottom: 36px;">
-        <div class="container">
-            <span class="badge">Demostraciones Interactivas · Antes vs. Después</span>
-            <h1>Mira cómo cambia la imagen de un negocio local en segundos</h1>
-            <p>Pulsa los botones de cada ejemplo para comparar una web antigua y poco práctica frente a una página optimizada para captar clientes desde el móvil.</p>
-        </div>
-    </section>
-
-    <!-- Caso 1: Clínica Dental -->
-    <section class="section" style="padding-top: 24px;">
-        <div class="container">
-            <div class="card">
-                <div class="demo-toolbar">
-                    <div>
-                        <span class="card-step">Ejemplo 01 · Salud y Clínicas</span>
-                        <h3>Clínica Dental Sonrisa Duero (Laguna de Duero)</h3>
-                    </div>
-                    <div class="toggle-group" role="group" aria-label="Cambiar vista Clínica Dental">
-                        <button type="button" class="toggle-btn active-bad" data-target="demo1" data-mode="bad">Ver Antes (Antigua)</button>
-                        <button type="button" class="toggle-btn" data-target="demo1" data-mode="good">Ver Después (Optimizada)</button>
-                    </div>
-                </div>
-
-                <!-- Vista Antes Demo 1 -->
-                <div class="browser-frame" id="demo1-bad">
-                    <div class="browser-top">
-                        <div class="dots"><span></span><span></span><span></span></div>
-                        <span style="color: #fca5a5;">⚠️ No es seguro · http://clinicadental-ejemplo.es</span>
-                    </div>
-                    <div class="sim-bad">
-                        <div class="sim-bad-header">BIENVENIDOS A CLÍNICA DENTAL SONRISA DUERO - DESDE 1998</div>
-                        <div class="sim-bad-menu">INICIO | QUIENES SOMOS | TRATAMIENTOS | IMPLANTES | ORTODONCIA | BLANQUEAMIENTO | CONTACTO</div>
-                        <div class="sim-bad-content">
-                            <p><strong>Estimado paciente:</strong> En nuestra clínica ofrecemos todo tipo de tratamientos odontológicos generales. Para pedir cita llame en horario comercial de lunes a viernes o rellene nuestro formulario en PDF y envíelo por correo electrónico.</p>
-                            <table class="sim-bad-table">
-                                <tr>
-                                    <td>Implantes dentales</td>
-                                    <td>Consultar tarifa en recepción</td>
-                                </tr>
-                                <tr>
-                                    <td>Limpieza bucal</td>
-                                    <td>Pedir hora por teléfono fijo</td>
-                                </tr>
-                            </table>
-                            <p style="margin-top: 8px; color: #b91c1c;">* Esta página no está adaptada a teléfonos móviles. Deslice horizontalmente para ver todo el contenido.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vista Después Demo 1 -->
-                <div class="browser-frame hidden" id="demo1-good">
-                    <div class="browser-top">
-                        <div class="dots"><span></span><span></span><span></span></div>
-                        <span style="color: #86efac;">🔒 https://clinicasonrisaduero.es · Optimizada para móvil</span>
-                    </div>
-                    <div class="sim-good">
-                        <div class="sim-good-nav">
-                            <span class="sim-good-brand">🦷 Sonrisa Duero</span>
-                            <span class="sim-good-pill">⭐ 4,9 en Google · Laguna de Duero</span>
-                        </div>
-                        <div class="sim-good-hero">
-                            <h4>Cuida tu sonrisa sin esperas y con primera revisión gratuita</h4>
-                            <p>Especialistas en implantes, ortodoncia invisible y odontología familiar. Pide tu cita en 30 segundos por WhatsApp.</p>
-                            <a href="index.html#contacto" class="btn btn-primary">Pedir cita por WhatsApp</a>
-                        </div>
-                        <div class="sim-good-features">
-                            <div class="sim-mini-card">
-                                <strong>Urgencias en el día</strong>
-                                Atención rápida ante dolor o rotura dental.
-                            </div>
-                            <div class="sim-mini-card">
-                                <strong>Financiación sin intereses</strong>
-                                Planes cómodos adaptados a cada tratamiento.
-                            </div>
-                            <div class="sim-mini-card">
-                                <strong>Ubicación directa</strong>
-                                A 2 minutos del centro con acceso fácil.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Caso 2: Reformas y Servicios -->
-    <section class="section section-alt">
-        <div class="container">
-            <div class="card">
-                <div class="demo-toolbar">
-                    <div>
-                        <span class="card-step">Ejemplo 02 · Reformas y Servicios Técnicos</span>
-                        <h3>Reformas y Fontanería Pucela (Valladolid)</h3>
-                    </div>
-                    <div class="toggle-group" role="group" aria-label="Cambiar vista Reformas">
-                        <button type="button" class="toggle-btn" data-target="demo2" data-mode="bad">Ver Antes (Antigua)</button>
-                        <button type="button" class="toggle-btn active-good" data-target="demo2" data-mode="good">Ver Después (Optimizada)</button>
-                    </div>
-                </div>
-
-                <!-- Vista Antes Demo 2 -->
-                <div class="browser-frame hidden" id="demo2-bad">
-                    <div class="browser-top">
-                        <div class="dots"><span></span><span></span><span></span></div>
-                        <span style="color: #fca5a5;">⚠️ No es seguro · http://reformas-pucela-antigua.es</span>
-                    </div>
-                    <div class="sim-bad">
-                        <div class="sim-bad-header">REFORMAS INTEGRALES Y FONTANERÍA EN GENERAL</div>
-                        <div class="sim-bad-content">
-                            <p>Realizamos albañilería, pintura, electricidad, fontanería, cambio de bañera por plato de ducha, suelos, tejados y todo tipo de arreglos en viviendas y locales comerciales de Valladolid y provincia.</p>
-                            <p style="margin-top: 8px;">Teléfono de contacto: 983 XX XX XX (Si no contestamos deje mensaje).</p>
-                            <p style="margin-top: 8px; color: #b91c1c;">* Sin botón directo de WhatsApp, sin fotos de trabajos recientes y sin llamada rápida desde el móvil.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vista Después Demo 2 -->
-                <div class="browser-frame" id="demo2-good">
-                    <div class="browser-top">
-                        <div class="dots"><span></span><span></span><span></span></div>
-                        <span style="color: #86efac;">🔒 https://reformaspucela.es · Optimizada para móvil</span>
-                    </div>
-                    <div class="sim-good">
-                        <div class="sim-good-nav">
-                            <span class="sim-good-brand">🛠️ Reformas Pucela</span>
-                            <span class="sim-good-pill">Presupuesto en 24h · Valladolid</span>
-                        </div>
-                        <div class="sim-good-hero">
-                            <h4>Reformas de baños, cocinas y averías urgentes con garantía por escrito</h4>
-                            <p>Envíanos una foto por WhatsApp y te damos una valoración rápida y sin compromiso en Valladolid y Laguna de Duero.</p>
-                            <a href="index.html#contacto" class="btn btn-primary">Enviar foto por WhatsApp</a>
-                        </div>
-                        <div class="sim-good-features">
-                            <div class="sim-mini-card">
-                                <strong>Cambio de bañera a ducha</strong>
-                                Obra limpia en 48 horas con materiales incluidos.
-                            </div>
-                            <div class="sim-mini-card">
-                                <strong>Fontanería y electricidad</strong>
-                                Reparaciones rápidas en hogares y comunidades.
-                            </div>
-                            <div class="sim-mini-card">
-                                <strong>Plazos cumplidos</strong>
-                                Presupuesto cerrado antes de empezar la obra.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Final -->
-    <section class="section">
-        <div class="container" style="text-align: center;">
-            <h2>¿Quieres ver cómo quedaría una versión así para tu negocio?</h2>
-            <p style="color: var(--muted); max-width: 600px; margin: 12px auto 24px;">Te preparamos una propuesta visual adaptada a tu actividad sin compromiso.</p>
-            <a href="index.html#contacto" class="btn btn-primary">Solicitar mi propuesta visual</a>
-        </div>
-    </section>
+<main class="stage" id="stage">
+    <iframe id="demoFrame" src="demos/dentista-depois.html" title="Demostración de página web"></iframe>
 </main>
 
-<footer class="footer">
-    <div class="container footer-inner">
-        <p>© <span id="year">2026</span> Oliver Digital Web · Todos los derechos reservados.</p>
-        <a href="#top" class="back-to-top">Volver arriba ↑</a>
-    </div>
-</footer>
-
-<script src="script.js"></script>
 <script>
-    // Lógica de cambio interactivo Antes / Después
-    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+    let currentCase = "dentista";
+    let currentState = "depois";
+
+    const frame = document.getElementById("demoFrame");
+    const stage = document.getElementById("stage");
+    const caseBtns = document.querySelectorAll("[data-case]");
+    const stateBtns = document.querySelectorAll("[data-state]");
+    const deviceBtns = document.querySelectorAll("[data-device]");
+
+    function updateFrame() {
+      frame.src = `demos/${currentCase}-${currentState}.html`;
+    }
+
+    caseBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-target");
-        const mode = btn.getAttribute("data-mode");
-        const badEl = document.getElementById(`${target}-bad`);
-        const goodEl = document.getElementById(`${target}-good`);
-        const groupButtons = btn.parentElement.querySelectorAll(".toggle-btn");
+        currentCase = btn.getAttribute("data-case");
+        caseBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateFrame();
+      });
+    });
 
-        groupButtons.forEach((b) => {
-          b.classList.remove("active-bad", "active-good");
-        });
+    stateBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentState = btn.getAttribute("data-state");
+        stateBtns.forEach((b) => b.classList.remove("active-bad", "active-good"));
+        btn.classList.add(currentState === "antes" ? "active-bad" : "active-good");
+        updateFrame();
+      });
+    });
 
-        if (mode === "bad") {
-          btn.classList.add("active-bad");
-          badEl.classList.remove("hidden");
-          goodEl.classList.add("hidden");
+    deviceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const device = btn.getAttribute("data-device");
+        deviceBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (device === "mobile") {
+          stage.classList.add("mobile-mode");
         } else {
-          btn.classList.add("active-good");
-          goodEl.classList.remove("hidden");
-          badEl.classList.add("hidden");
+          stage.classList.remove("mobile-mode");
         }
       });
     });
