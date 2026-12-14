@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const WHATSAPP_NUMBER = "34XXXXXXXXX"; // Substitua pelo seu número real (ex: 34612345678)
+  const WHATSAPP_NUMBER = "34610503181"; // Substitua pelo seu número real (ex: 34612345678)
 
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
