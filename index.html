@@ -1,295 +1,299 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Oliver Digital | Diseño Web y Presencia Local</title>
-    <meta name="description" content="Páginas web rápidas, optimizadas para móvil y enfocadas en captar clientes locales por WhatsApp y Google." />
-    <link rel="stylesheet" href="estilo.css" />
+    <title>Oliver Tech & QA | Engenharia de Software, QA & Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<header class="header">
-    <div class="container nav">
-        <a href="#" class="logo">Oliver Digital<span>Web</span></a>
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="#" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            <div class="brand-text">
+                <strong>Oliver Tech & QA</strong>
+                <small data-i18n="brand_sub">por Gutenberg</small>
+            </div>
+        </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
-            ☰
-        </button>
-
-        <nav class="nav-links" id="navLinks">
-            <a href="#servicios">Servicios</a>
-            <a href="ejemplos.html">Ejemplos Antes/Después</a>
-            <a href="#antes-despues">Antes y Después</a>
-            <a href="#proceso">Cómo trabajamos</a>
-            <a href="#planes">Planes</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contacto" class="btn btn-primary">Pedir diagnóstico</a>
+        <nav class="nav-links">
+            <a href="#qa-section" data-i18n="nav_qa">QA & Automação</a>
+            <a href="#web-section" data-i18n="nav_web">Criação de Sites</a>
+            <a href="#about-section" data-i18n="nav_about">Diferencial Técnico</a>
         </nav>
+
+        <div class="nav-actions">
+            <div class="lang-switcher" role="group" aria-label="Idioma">
+                <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+                <button type="button" class="lang-btn" data-lang="es">ES</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openModal('general')" data-i18n="nav_cta">
+                Falar Agora
+            </button>
+        </div>
     </div>
 </header>
 
-<main>
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container">
-            <span class="badge">Webs para Negocios Locales · Enfoque en Conversión y QA</span>
-            <h1>Tu negocio necesita una web que convierta visitas en clientes reales</h1>
-            <p>Creamos páginas web rápidas, claras y adaptadas al móvil para autónomos, clínicas y comercios locales que quieren recibir más consultas sin depender solo del boca a boca.</p>
-            <div class="hero-actions">
-                <a href="#contacto" class="btn btn-primary">Solicitar revisión gratuita</a>
-                <a href="#planes" class="btn btn-outline">Ver planes</a>
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            <span data-i18n="hero_badge">Consultoria Independente • Remoto & Sob Demanda</span>
+        </div>
+
+        <h1 data-i18n="hero_title">
+            Engenharia de Qualidade (QA) e Desenvolvimento Web de Alta Performance.
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero_desc">
+            Ajudamos empresas de tecnologia a escalar sem bugs através de testes automatizados sob demanda, e criamos sites profissionais rápidos e validados para pequenos negócios.
+        </p>
+
+        <!-- TWO PATHS CARDS -->
+        <div class="paths-grid">
+            <a href="#qa-section" class="path-card path-qa">
+                <div class="path-tag" data-i18n="path1_tag">Para Empresas de Tecnologia & Startups</div>
+                <h2 data-i18n="path1_title">QA Pontual & Automação de Testes</h2>
+                <p data-i18n="path1_desc">
+                    Reduza falhas em produção com suítes E2E (Cypress / Playwright), testes regressivos e QA sob demanda sem custos de contratação fixa.
+                </p>
+                <span class="path-link" data-i18n="path1_cta">Ver modelos de contratação →</span>
+            </a>
+
+            <a href="#web-section" class="path-card path-web">
+                <div class="path-tag" data-i18n="path2_tag">Para Pequenos Negócios & Profissionais</div>
+                <h2 data-i18n="path2_title">Criação de Sites & Landing Pages</h2>
+                <p data-i18n="path2_desc">
+                    Sites modernos, ultrarrápidos, responsivos e testados com rigor de engenharia para atrair clientes e passar credibilidade.
+                </p>
+                <span class="path-link" data-i18n="path2_cta">Ver pacotes de sites →</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- QA & AUTOMATION SECTION -->
+<section id="qa-section" class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-kicker" data-i18n="qa_kicker">// ENGENHARIA DE QUALIDADE B2B</span>
+            <h2 data-i18n="qa_title">QA & Automação Sob Demanda para Times Ágeis</h2>
+            <p data-i18n="qa_subtitle">
+                Ideal para startups, software houses e empresas que precisam acelerar entregas sem comprometer a estabilidade do produto.
+            </p>
+        </div>
+
+        <div class="tech-pills">
+            <span>Cypress</span>
+            <span>Playwright</span>
+            <span>Selenium</span>
+            <span>API Testing (REST)</span>
+            <span>CI/CD (GitHub Actions)</span>
+            <span>Testes Regressivos & Exploratórios</span>
+        </div>
+
+        <div class="cards-grid">
+            <!-- QA Card 1 -->
+            <div class="service-card">
+                <div class="card-badge" data-i18n="qa_c1_badge">Porta de Entrada</div>
+                <h3 data-i18n="qa_c1_title">Pacote Sprint / QA Pontual</h3>
+                <p data-i18n="qa_c1_desc">
+                    Banco de horas fechado (20h ou 40h) para validar uma entrega crítica, homologar releases ou executar testes exploratórios antes do lançamento.
+                </p>
+                <ul class="feature-list">
+                    <li data-i18n="qa_c1_f1">Relatório detalhado de bugs com evidências</li>
+                    <li data-i18n="qa_c1_f2">Testes funcionais, usabilidade e responsividade</li>
+                    <li data-i18n="qa_c1_f3">Sem compromisso mensal de longo prazo</li>
+                </ul>
+                <button type="button" class="btn btn-outline full-width" onclick="openModal('QA Pontual / Sprint')" data-i18n="qa_c1_btn">
+                    Agendar Call de 15 min
+                </button>
             </div>
-            <div class="trust-bar">
-                <span>✓ Diseño responsive (móvil, tablet y PC)</span>
-                <span>✓ Revisión técnica de calidad (QA)</span>
-                <span>✓ Entrega ágil y trato directo</span>
+
+            <!-- QA Card 2 -->
+            <div class="service-card featured">
+                <div class="card-badge highlight" data-i18n="qa_c2_badge">Mais Procurado</div>
+                <h3 data-i18n="qa_c2_title">Projeto de Automação E2E</h3>
+                <p data-i18n="qa_c2_desc">
+                    Estruturação completa da arquitetura de testes automatizados cobrindo os fluxos críticos do seu negócio (login, checkout, cadastros e APIs).
+                </p>
+                <ul class="feature-list">
+                    <li data-i18n="qa_c2_f1">Escopo fechado por fluxos mapeados</li>
+                    <li data-i18n="qa_c2_f2">Integração na esteira CI/CD (GitHub/GitLab)</li>
+                    <li data-i18n="qa_c2_f3">Documentação e treinamento para o time</li>
+                </ul>
+                <button type="button" class="btn btn-primary full-width" onclick="openModal('Automação de Testes E2E')" data-i18n="qa_c2_btn">
+                    Solicitar Proposta Técnica
+                </button>
+            </div>
+
+            <!-- QA Card 3 -->
+            <div class="service-card">
+                <div class="card-badge" data-i18n="qa_c3_badge">Recorrência Mensal</div>
+                <h3 data-i18n="qa_c3_title">QA Dedicado (Retainer)</h3>
+                <p data-i18n="qa_c3_desc">
+                    Acompanhamento contínuo nas suas sprints semanais para manutenção dos scripts automatizados, testes de novas features e prevenção de regressões.
+                </p>
+                <ul class="feature-list">
+                    <li data-i18n="qa_c3_f1">Horas mensais reservadas para sua equipe</li>
+                    <li data-i18n="qa_c3_f2">Participação em dailies e refinamentos</li>
+                    <li data-i18n="qa_c3_f3">Manutenção contínua da suíte de testes</li>
+                </ul>
+                <button type="button" class="btn btn-outline full-width" onclick="openModal('Plano Mensal QA')" data-i18n="qa_c3_btn">
+                    Consultar Disponibilidade
+                </button>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Servicios -->
-    <section id="servicios" class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>Qué hacemos para ayudar a tu negocio</h2>
-                <p>Soluciones prácticas centradas en visibilidad local, confianza y contacto rápido.</p>
+<!-- WEB DEVELOPMENT SECTION -->
+<section id="web-section" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-kicker" data-i18n="web_kicker">// DESENVOLVIMENTO WEB PARA NEGÓCIOS</span>
+            <h2 data-i18n="web_title">Sites Profissionais Construídos com Rigor de Engenharia</h2>
+            <p data-i18n="web_subtitle">
+                Diferente de sites genéricos que travam ou quebram no celular, cada página é desenvolvida limpa, rápida e testada em múltiplos dispositivos.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Web Card 1 -->
+            <div class="service-card">
+                <div class="card-badge" data-i18n="web_c1_badge">Rápido & Direto</div>
+                <h3 data-i18n="web_c1_title">Landing Page de Conversão</h3>
+                <p data-i18n="web_c1_desc">
+                    Página única focada em transformar visitantes em contatos diretos no seu WhatsApp. Ideal para autônomos, clínicas, advogados e serviços locais.
+                </p>
+                <ul class="feature-list">
+                    <li data-i18n="web_c1_f1">Botão direto para WhatsApp e formulários</li>
+                    <li data-i18n="web_c1_f2">100% adaptada para celulares e tablets</li>
+                    <li data-i18n="web_c1_f3">Carregamento ultrarrápido</li>
+                </ul>
+                <button type="button" class="btn btn-whatsapp full-width" onclick="openWhatsApp('Landing Page')" data-i18n="web_c1_btn">
+                    Orçar no WhatsApp
+                </button>
             </div>
-            <div class="grid-3">
-                <article class="card">
-                    <span class="card-step">01 · Captación</span>
-                    <h3>Landing Page y Web Corporativa</h3>
-                    <p>Estructura pensada para presentar tus servicios con claridad, generar confianza y facilitar el contacto directo por WhatsApp o llamada.</p>
-                </article>
 
-                <article class="card">
-                    <span class="card-step">02 · Visibilidad</span>
-                    <h3>Optimización Google Maps / SEO Local</h3>
-                    <p>Mejoramos cómo aparece tu ficha local para que los clientes de tu zona te encuentren cuando buscan lo que ofreces.</p>
-                </article>
+            <!-- Web Card 2 -->
+            <div class="service-card featured">
+                <div class="card-badge highlight" data-i18n="web_c2_badge">Completo</div>
+                <h3 data-i18n="web_c2_title">Site Institucional Profissional</h3>
+                <p data-i18n="web_c2_desc">
+                    Estrutura completa com múltiplas seções, portfólio de serviços, prova social, mapa de localização e suporte multilíngue opcional.
+                </p>
+                <ul class="feature-list">
+                    <li data-i18n="web_c2_f1">Design sob medida com a identidade da marca</li>
+                    <li data-i18n="web_c2_f2">SEO técnico básico para aparecer no Google</li>
+                    <li data-i18n="web_c2_f3">Certificado SSL (HTTPS) e alta segurança</li>
+                </ul>
+                <button type="button" class="btn btn-whatsapp full-width" onclick="openWhatsApp('Site Institucional')" data-i18n="web_c2_btn">
+                    Orçar no WhatsApp
+                </button>
+            </div>
 
-                <article class="card">
-                    <span class="card-step">03 · Calidad QA</span>
-                    <h3>Auditoría y Mejora de Web Actual</h3>
-                    <p>Detectamos fallos en el móvil, lentitud, enlaces rotos o puntos de fricción que hacen perder clientes y aplicamos mejoras concretas.</p>
-                </article>
+            <!-- Web Card 3 -->
+            <div class="service-card">
+                <div class="card-badge" data-i18n="web_c3_badge">Otimização</div>
+                <h3 data-i18n="web_c3_title">Redesign & Auditoria QA Web</h3>
+                <p data-i18n="web_c3_desc">
+                    Já tem um site lento, desatualizado ou com falhas no celular? Modernizamos o visual e corrigimos erros técnicos que afastam clientes.
+                </p>
+                <ul class="feature-list">
+                    <li data-i18n="web_c3_f1">Correção de links quebrados e layout mobile</li>
+                    <li data-i18n="web_c3_f2">Otimização de velocidade e imagens</li>
+                    <li data-i18n="web_c3_f3">Validação completa cross-browser</li>
+                </ul>
+                <button type="button" class="btn btn-whatsapp full-width" onclick="openWhatsApp('Redesign / Auditoria')" data-i18n="web_c3_btn">
+                    Avaliar Meu Site Atual
+                </button>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Antes y Después -->
-    <section id="antes-despues" class="section section-alt">
-        <div class="container">
-            <div class="section-title">
-                <h2>La diferencia en el móvil: Antes vs. Después</h2>
-                <p>Así es como transformamos una presencia web poco clara en una página pensada para recibir consultas reales.</p>
-            </div>
-
-            <div class="compare-grid">
-                <!-- Caso Antes -->
-                <article class="compare-card compare-before">
-                    <div class="compare-header">
-                        <span class="status-pill status-bad">✕ Web antigua o sin optimizar</span>
-                    </div>
-                    <div class="mockup-phone mockup-bad">
-                        <div class="mockup-bar">http://negocio-ejemplo.es (No seguro)</div>
-                        <div class="mockup-body">
-                            <p class="bad-title">BIENVENIDOS A NUESTRA PÁGINA WEB OFICIAL</p>
-                            <p class="bad-text">Texto muy pequeño difícil de leer en el móvil, sin botón directo de WhatsApp y con menú desordenado que obliga a hacer zoom...</p>
-                            <div class="bad-box">Formulario largo que falla en móviles</div>
-                        </div>
-                    </div>
-                    <ul class="list-bad">
-                        <li>El cliente tiene que hacer zoom para leer</li>
-                        <li>Tarda en cargar y no transmite confianza</li>
-                        <li>Sin botón rápido de WhatsApp o llamada</li>
-                    </ul>
-                </article>
-
-                <!-- Caso Después -->
-                <article class="compare-card compare-after">
-                    <div class="compare-header">
-                        <span class="status-pill status-good">✓ Optimizada por Oliver Digital Web</span>
-                    </div>
-                    <div class="mockup-phone mockup-good">
-                        <div class="mockup-bar">🔒 https://tunegocio.es</div>
-                        <div class="mockup-body">
-                            <span class="good-badge">Valladolid · Atención Rápida</span>
-                            <p class="good-title">Reformas y Servicios en 24h</p>
-                            <p class="good-text">Presupuesto claro, reseñas reales y contacto en un clic desde cualquier teléfono.</p>
-                            <span class="good-btn">Pedir presupuesto por WhatsApp</span>
-                        </div>
-                    </div>
-                    <ul class="list">
-                        <li>Lectura perfecta y rápida en cualquier móvil</li>
-                        <li>Botón directo de WhatsApp visible al instante</li>
-                        <li>Revisada con pruebas de calidad (QA)</li>
-                    </ul>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cómo trabajamos -->
-    <section id="proceso" class="section section-alt">
-        <div class="container">
-            <div class="section-title">
-                <h2>Un proceso simple y sin complicaciones</h2>
-                <p>Sabes en todo momento qué se está haciendo y cuándo estará lista tu web.</p>
-            </div>
-            <div class="grid-3">
-                <article class="card">
-                    <span class="card-step">Paso 1</span>
-                    <h3>Diagnóstico rápido</h3>
-                    <p>Revisamos tu presencia actual en Google o el estado de tu web y te mostramos oportunidades reales de mejora.</p>
-                </article>
-
-                <article class="card">
-                    <span class="card-step">Paso 2</span>
-                    <h3>Diseño y desarrollo con QA</h3>
-                    <p>Construimos la página adaptada a móvil y la probamos a fondo para evitar errores de diseño, carga o navegación.</p>
-                </article>
-
-                <article class="card">
-                    <span class="card-step">Paso 3</span>
-                    <h3>Publicación y soporte</h3>
-                    <p>Subimos tu web online y, si lo deseas, nos encargamos del mantenimiento continuo para que no tengas que preocuparte.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Planes -->
-    <section id="planes" class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>Planes claros y adaptados a cada etapa</h2>
-                <p>Precios orientativos sin IVA. Podemos ajustar el alcance según las necesidades de tu negocio.</p>
-            </div>
-            <div class="grid-3">
-                <article class="card">
-                    <h3>Impulso Google Local</h3>
-                    <p>Ideal para ordenar y reforzar tu ficha local y captar contactos cercanos.</p>
-                    <div class="price">190 € <span>pago único</span></div>
-                    <ul class="list">
-                        <li>Optimización de perfil y categorías locales</li>
-                        <li>Palabras clave de tu actividad y zona</li>
-                        <li>Enlace directo a WhatsApp y reseñas</li>
-                        <li>Entrega en 3 días laborables</li>
-                    </ul>
-                    <a href="#contacto" class="btn btn-outline btn-block" data-plan="Impulso Google Local (190 €)">Solicitar este plan</a>
-                </article>
-
-                <article class="card featured">
-                    <span class="tag">MÁS SOLICITADO</span>
-                    <h3>Web Profesional</h3>
-                    <p>Tu página web lista para presentar tu marca y generar consultas.</p>
-                    <div class="price">450 € <span>pago único</span></div>
-                    <ul class="list">
-                        <li>Diseño a medida y 100% responsive</li>
-                        <li>Botón directo de WhatsApp y formulario</li>
-                        <li>SEO local básico y conexión segura HTTPS</li>
-                        <li>Control de calidad (QA) en móvil y escritorio</li>
-                    </ul>
-                    <a href="#contacto" class="btn btn-primary btn-block" data-plan="Web Profesional (450 €)">Empezar ahora</a>
-                </article>
-
-                <article class="card">
-                    <h3>Mantenimiento Mensual</h3>
-                    <p>Tranquilidad, seguridad y cambios periódicos incluidos.</p>
-                    <div class="price">45 € <span>/ mes</span></div>
-                    <ul class="list">
-                        <li>Alojamiento y certificado SSL activos</li>
-                        <li>Copias de seguridad y supervisión continua</li>
-                        <li>Hasta 2 h/mes de cambios de textos o fotos</li>
-                        <li>Atención directa por WhatsApp</li>
-                    </ul>
-                    <a href="#contacto" class="btn btn-outline btn-block" data-plan="Mantenimiento Mensual (45 €/mes)">Consultar mantenimiento</a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section section-alt">
-        <div class="container">
-            <div class="section-title">
-                <h2>Preguntas frecuentes</h2>
-                <p>Respuestas directas antes de dar el primer paso.</p>
-            </div>
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary>¿Necesito tener textos o fotos listos antes de empezar?</summary>
-                    <p>No es obligatorio. Te ayudamos a estructurar los textos de forma clara y comercial, y podemos trabajar con tus fotos actuales o imágenes adecuadas para tu sector.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>¿La web se verá bien en teléfonos móviles?</summary>
-                    <p>Sí. Diseñamos pensando primero en la experiencia móvil y realizamos pruebas de calidad (QA) para comprobar que botones, menús y textos se lean sin problemas.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>¿Qué incluye exactamente el mantenimiento mensual?</summary>
-                    <p>Incluye alojamiento, certificado de seguridad, copias de respaldo, revisión de funcionamiento y actualizaciones menores de contenido (como horarios, precios, textos o imágenes).</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Formulario de captación conectado a WhatsApp -->
-    <section id="contacto" class="section">
-        <div class="container">
-            <div class="contact-box">
-                <div class="contact-info">
-                    <span class="badge">Revisión Sin Compromiso</span>
-                    <h2>Cuéntanos sobre tu negocio y te preparamos una propuesta</h2>
-                    <p>Completa estos datos rápidos y se abrirá un mensaje listo para enviar por WhatsApp con el resumen de lo que necesitas.</p>
-                    <ul class="list">
-                        <li>Respuesta ágil y directa</li>
-                        <li>Sin compromiso de contratación</li>
-                        <li>Enfoque práctico en resultados locales</li>
-                    </ul>
+<!-- ABOUT / DIFFERENTIAL SECTION -->
+<section id="about-section" class="section section-dark">
+    <div class="container about-box">
+        <div class="about-content">
+            <span class="section-kicker" data-i18n="about_kicker">// POR QUE CONTRATAR</span>
+            <h2 data-i18n="about_title">O Olhar de um Engenheiro de Testes em Cada Entrega</h2>
+            <p data-i18n="about_desc">
+                Sou <strong>Gutenberg</strong>, fundador da <strong>Oliver Tech & QA</strong>. Minha atuação une a mentalidade analítica da Engenharia de Qualidade de Software com o desenvolvimento web prático. Seja automatizando fluxos complexos para empresas de tecnologia ou colocando o site de um pequeno negócio no ar, o compromisso é o mesmo: código limpo, comunicação direta e zero surpresas em produção.
+            </p>
+            <div class="about-highlights">
+                <div>
+                    <strong>100%</strong>
+                    <span data-i18n="stat_1">Foco em Qualidade & Performance</span>
                 </div>
-
-                <form class="lead-form" id="leadForm">
-                    <div class="form-group">
-                        <label for="businessName">Nombre de tu negocio</label>
-                        <input type="text" id="businessName" name="businessName" placeholder="Ej. Clínica Dental Norte" required />
-                    </div>
-
-                    <div class="form-group">
-                        <label for="clientName">Tu nombre</label>
-                        <input type="text" id="clientName" name="clientName" placeholder="Ej. Carlos" required />
-                    </div>
-
-                    <div class="form-group">
-                        <label for="serviceType">¿Qué necesitas principalmente?</label>
-                        <select id="serviceType" name="serviceType">
-                            <option value="Web Profesional (450 €)">Crear una página web nueva</option>
-                            <option value="Auditoría y mejora de web actual">Mejorar o corregir mi web actual</option>
-                            <option value="Impulso Google Local (190 €)">Mejorar mi presencia en Google Maps</option>
-                            <option value="Mantenimiento Mensual (45 €/mes)">Mantenimiento y soporte web</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="notes">Comentario breve (opcional)</label>
-                        <textarea id="notes" name="notes" rows="3" placeholder="Ej. Quiero que me pidan presupuesto por WhatsApp desde el móvil..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-block">
-                        Enviar consulta por WhatsApp
-                    </button>
-                </form>
+                <div>
+                    <strong>PT / ES</strong>
+                    <span data-i18n="stat_2">Atendimento Bilíngue</span>
+                </div>
+                <div>
+                    <strong>B2B & Local</strong>
+                    <span data-i18n="stat_3">Flexibilidade Sob Demanda</span>
+                </div>
             </div>
         </div>
-    </section>
-</main>
+    </div>
+</section>
 
+<!-- FOOTER -->
 <footer class="footer">
-    <div class="container footer-inner">
-        <p>©2024 Oliver Digital Web · Todos los derechos reservados.</p>
-        <a href="#top" class="back-to-top">Volver arriba ↑</a>
+    <div class="container footer-content">
+        <div>
+            <strong>Oliver Tech & QA</strong>
+            <p data-i18n="footer_copy">© 2026 Oliver Tech & QA — Gutenberg. Todos os direitos reservados.</p>
+        </div>
+        <div class="footer-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+            <a href="#" onclick="openWhatsApp('Contato Geral'); return false;">WhatsApp</a>
+        </div>
     </div>
 </footer>
+
+<!-- CONTACT / CALL MODAL -->
+<div id="contactModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fechar">&times;</button>
+        <span class="section-kicker" data-i18n="modal_kicker">// CONTATO DIRETO</span>
+        <h3 id="modalTitle" data-i18n="modal_title">Agendar Conversa Rápida</h3>
+        <p data-i18n="modal_desc">
+            Preencha os dados abaixo para iniciarmos a conversa diretamente pelo WhatsApp com o contexto do seu projeto.
+        </p>
+
+        <form id="leadForm" onsubmit="submitLead(event)">
+            <div class="form-group">
+                <label for="leadName" data-i18n="form_name">Seu Nome / Empresa</label>
+                <input type="text" id="leadName" required placeholder="Ex: Carlos — TechSolutions" />
+            </div>
+
+            <div class="form-group">
+                <label for="leadService" data-i18n="form_service">Interesse</label>
+                <input type="text" id="leadService" readonly />
+            </div>
+
+            <div class="form-group">
+                <label for="leadMsg" data-i18n="form_msg">Breve resumo da necessidade</label>
+                <textarea id="leadMsg" rows="3" placeholder="Ex: Precisamos automatizar testes E2E ou criar um site profissional..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp full-width" data-i18n="form_submit">
+                Continuar no WhatsApp →
+            </button>
+        </form>
+    </div>
+</div>
 
 <script src="script.js"></script>
 </body>

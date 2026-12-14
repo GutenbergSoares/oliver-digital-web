@@ -2,60 +2,23 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fontanería y Reformas Pucela - Web Antigua</title>
+    <title>Fontanería y Reformas Pucela</title>
     <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #cbd5e1; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        .demo-bar {
-          background: #292524; color: #fafaf9; padding: 8px 16px;
-          display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-          font-size: 13px;
-        }
-        .demo-bar a, .demo-bar button {
-          text-decoration: none; border: none; border-radius: 6px; padding: 6px 12px;
-          font-weight: 700; font-size: 12px; cursor: pointer;
-        }
-        .btn-mode { background: #44403c; color: #e7e5e4; }
-        .btn-active-bad { background: #ef4444; color: #fff; }
-
-        .stage { padding: 16px; display: flex; justify-content: center; }
-        .stage.mobile-view .box { width: 390px; }
-
-        .box { width: 900px; max-width: 100%; background: #fff; border: 1px solid #57534e; padding: 15px; font-family: Arial, sans-serif; }
-        h1 { background: #44403c; color: #fff; padding: 10px; font-size: 17px; margin-top: 0; }
-        p { font-size: 12px; color: #292524; }
-        .warn { background: #fef2f2; border: 1px solid #f87171; color: #991b1b; padding: 10px; font-size: 12px; margin-top: 15px; }
+        body { background: #cbd5e1; font-family: Arial, sans-serif; margin: 0; padding: 10px; }
+        .box { width: 900px; background: #fff; border: 1px solid #333; margin: 0 auto; padding: 15px; }
+        h1 { background: #334155; color: #fff; padding: 10px; font-size: 18px; margin-top: 0; }
+        p { font-size: 12px; color: #222; }
+        .warn { background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; padding: 10px; font-size: 12px; margin-top: 15px; }
     </style>
 </head>
 <body>
-<div class="demo-bar">
-    <span><strong>Reformas Pucela</strong> · Vista actual</span>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="btn-active-bad">Antes</button>
-        <a href="fontanero-depois.html" class="btn-mode">Después</a>
-        <button type="button" id="viewToggle" class="btn-mode">📱 Ver en Móvil</button>
+<div class="box">
+    <h1>FONTANERÍA, CALEFACCIÓN Y REFORMAS EN GENERAL - VALLADOLID</h1>
+    <p>Empresa dedicada a trabajos de fontanería, desatascos, reparación de calderas, cambio de bañera por plato de ducha y reformas de cocina y baño en Valladolid y alrededores.</p>
+    <p>Para avisos llamar al teléfono 983 XX XX XX. Presupuestos sin compromiso.</p>
+    <div class="warn">
+        <strong>Diagnóstico técnico (QA):</strong> Página sin estructura visual, sin imágenes de trabajos reales, sin botón de llamada directa ni WhatsApp para urgencias desde el móvil.
     </div>
 </div>
-
-<div class="stage" id="stage">
-    <div class="box">
-        <h1>FONTANERÍA, CALEFACCIÓN Y REFORMAS EN GENERAL - VALLADOLID</h1>
-        <p>Trabajos de fontanería, desatascos, reparación de calderas, cambio de bañera por plato de ducha y reformas de baño y cocina en Valladolid y alrededores.</p>
-        <p>Para avisos llamar al teléfono 983 XX XX XX. Presupuestos sin compromiso.</p>
-        <div class="warn">
-            <strong>Qué suele fallar aquí:</strong> sin fotos de trabajos reales, sin botón directo de WhatsApp para enviar una foto de la avería y poco práctico en el móvil.
-        </div>
-    </div>
-</div>
-
-<script>
-    const btn = document.getElementById("viewToggle");
-    const stage = document.getElementById("stage");
-    btn.addEventListener("click", () => {
-      stage.classList.toggle("mobile-view");
-      btn.textContent = stage.classList.contains("mobile-view") ? "💻 Ver en Escritorio" : "📱 Ver en Móvil";
-    });
-</script>
 </body>
 </html>
