@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,8 +30,8 @@
 
         <div class="nav-actions">
             <div class="lang-switcher" role="group" aria-label="Idioma">
-                <button type="button" class="lang-btn active" data-lang="pt">PT</button>
-                <button type="button" class="lang-btn" data-lang="es">ES</button>
+                <button type="button" class="lang-btn active" data-lang="es">ES</button>
+                <button type="button" class="lang-btn" data-lang="pt">PT</button>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="openModal('general')" data-i18n="nav_cta">
                 Falar Agora
@@ -80,6 +80,7 @@
 </section>
 
 <!-- QA & AUTOMATION SECTION -->
+<!-- QA & AUTOMATION SECTION -->
 <section id="qa-section" class="section section-dark">
     <div class="container">
         <div class="section-header">
@@ -90,15 +91,74 @@
             </p>
         </div>
 
-        <div class="tech-pills">
-            <span>Cypress</span>
-            <span>Playwright</span>
-            <span>Selenium</span>
-            <span>API Testing (REST)</span>
-            <span>CI/CD (GitHub Actions)</span>
-            <span>Testes Regressivos & Exploratórios</span>
+        <!-- PROBLEMAS QUE RESOLVEMOS -->
+        <div class="qa-value-grid">
+            <div class="value-item">
+                <span class="value-icon">01</span>
+                <h3 data-i18n="qa_v1_title">Deploys sem medo de regressão</h3>
+                <p data-i18n="qa_v1_desc">Suítes automatizadas validam os fluxos principais antes que qualquer alteração chegue ao cliente final.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">02</span>
+                <h3 data-i18n="qa_v2_title">Mais tempo para seus devs codarem</h3>
+                <p data-i18n="qa_v2_desc">Elimine testes manuais repetitivos a cada sprint com automação de interface (E2E) e validação de APIs.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">03</span>
+                <h3 data-i18n="qa_v3_title">Visibilidade clara de falhas</h3>
+                <p data-i18n="qa_v3_desc">Relatórios objetivos com logs, capturas de tela e passos exatos para reproduzir e corrigir bugs rapidamente.</p>
+            </div>
         </div>
 
+        <!-- STACK TÉCNICA ORGANIZADA -->
+        <div class="stack-box">
+            <h3 class="stack-heading" data-i18n="qa_stack_title">Stack & Ferramentas de Engenharia</h3>
+            <div class="stack-grid">
+                <div class="stack-group">
+                    <strong data-i18n="st_g1">Automação E2E & Web</strong>
+                    <span>Playwright • Selenium • TypeScript / JS</span>
+                </div>
+                <div class="stack-group">
+                    <strong data-i18n="st_g2">APIs & Backend</strong>
+                    <span>Postman • Playwright API • REST / JSON</span>
+                </div>
+                <div class="stack-group">
+                    <strong data-i18n="st_g3">CI/CD & Relatórios</strong>
+                    <span>Git • GitHub Actions • GitLab CI • Allure</span>
+                </div>
+                <div class="stack-group">
+                    <strong data-i18n="st_g4">Processo & Gestão</strong>
+                    <span>Testes Exploratórios • Regrecion • Jira</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMO TRABALHAMOS (3 PASSOS) -->
+        <div class="process-bar">
+            <div class="process-step">
+                <span class="step-num">1</span>
+                <div>
+                    <strong data-i18n="pr_1_t">Diagnóstico (24h–48h)</strong>
+                    <p data-i18n="pr_1_d">Mapeamento dos fluxos críticos e arquitetura atual.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <span class="step-num">2</span>
+                <div>
+                    <strong data-i18n="pr_2_t">Execução & Scripts</strong>
+                    <p data-i18n="pr_2_d">Criação de testes limpos ou ciclos exploratórios.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <span class="step-num">3</span>
+                <div>
+                    <strong data-i18n="pr_3_t">Entrega no Repositório</strong>
+                    <p data-i18n="pr_3_d">Código integrado ao seu CI/CD com documentação.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODELOS DE CONTRATAÇÃO -->
         <div class="cards-grid">
             <!-- QA Card 1 -->
             <div class="service-card">
@@ -252,7 +312,7 @@
     <div class="container footer-content">
         <div>
             <strong>Oliver Tech & QA</strong>
-            <p data-i18n="footer_copy">© 2026 Oliver Tech & QA — Gutenberg. Todos os direitos reservados.</p>
+            <p>© <span id="currentYear"> </span> Oliver Tech & QA — Gutenberg. Todos os direitos reservados.</span></p>
         </div>
         <div class="footer-links">
             <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>

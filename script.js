@@ -12,7 +12,7 @@ const translations = {
     hero_desc: "Ajudamos empresas de tecnologia a escalar sem bugs através de testes automatizados sob demanda, e criamos sites profissionais rápidos e validados para pequenos negócios.",
     path1_tag: "Para Empresas de Tecnologia & Startups",
     path1_title: "QA Pontual & Automação de Testes",
-    path1_desc: "Reduza falhas em produção com suítes E2E (Cypress / Playwright), testes regressivos e QA sob demanda sem custos de contratação fixa.",
+    path1_desc: "Reduza falhas em produção com suítes E2E (Selenium/ Playwright), testes regressivos e QA sob demanda sem custos de contratação fixa.",
     path1_cta: "Ver modelos de contratação →",
     path2_tag: "Para Pequenos Negócios & Profissionais",
     path2_title: "Criação de Sites & Landing Pages",
@@ -42,6 +42,24 @@ const translations = {
     qa_c3_f2: "Participação em dailies e refinamentos",
     qa_c3_f3: "Manutenção contínua da suíte de testes",
     qa_c3_btn: "Consultar Disponibilidade",
+    qa_v1_title: "Deploys sem medo de regressão",
+    qa_v1_desc: "Suítes automatizadas validam os fluxos principais antes que qualquer alteração chegue ao cliente final.",
+    qa_v2_title: "Mais tempo para seus devs codarem",
+    qa_v2_desc: "Elimine testes manuais repetitivos a cada sprint com automação de interface (E2E) e validação de APIs.",
+    qa_v3_title: "Visibilidade clara de falhas",
+    qa_v3_desc: "Relatórios objetivos com logs, capturas de tela e passos exatos para reproduzir e corrigir bugs rapidamente.",
+    qa_stack_title: "Stack & Ferramentas de Engenharia",
+    st_g1: "Automação E2E & Web",
+    st_g2: "APIs & Backend",
+    st_g3: "CI/CD & Relatórios",
+    st_g4: "Processo & Gestão",
+    pr_1_t: "Diagnóstico (24h–48h)",
+    pr_1_d: "Mapeamento dos fluxos críticos e arquitetura atual.",
+    pr_2_t: "Execução & Scripts",
+    pr_2_d: "Criação de testes limpos ou ciclos exploratórios.",
+    pr_3_t: "Entrega no Repositório",
+    pr_3_d: "Código integrado ao seu CI/CD com documentação.",
+    footer_copy: "Oliver Tech & QA — Gutenberg. Todos os direitos reservados.",
     web_kicker: "// DESENVOLVIMENTO WEB PARA NEGÓCIOS",
     web_title: "Sites Profissionais Construídos com Rigor de Engenharia",
     web_subtitle: "Diferente de sites genéricos que travam ou quebram no celular, cada página é desenvolvida limpa, rápida e testada em múltiplos dispositivos.",
@@ -93,7 +111,7 @@ const translations = {
     hero_desc: "Ayudamos a empresas tecnológicas a escalar sin bugs mediante pruebas automatizadas bajo demanda, y creamos webs profesionales rápidas y validadas para pequeños negocios.",
     path1_tag: "Para Empresas Tech & Startups",
     path1_title: "QA Puntual & Automatización de Pruebas",
-    path1_desc: "Reduce fallos en producción con suites E2E (Cypress / Playwright), pruebas de regresión y QA bajo demanda sin costes de contratación fija.",
+    path1_desc: "Reduce fallos en producción con suites E2E (Selenium / Playwright), pruebas de regresión y QA bajo demanda sin costes de contratación fija.",
     path1_cta: "Ver modelos de contratación →",
     path2_tag: "Para Pequeños Negocios & Profesionales",
     path2_title: "Creación de Webs & Landing Pages",
@@ -123,6 +141,23 @@ const translations = {
     qa_c3_f2: "Participación en dailies y refinamientos",
     qa_c3_f3: "Mantenimiento continuo de la suite de pruebas",
     qa_c3_btn: "Consultar Disponibilidad",
+    qa_v1_title: "Deploys sin miedo a regresiones",
+    qa_v1_desc: "Suites automatizadas validan los flujos principales antes de que cualquier cambio llegue al cliente final.",
+    qa_v2_title: "Más tiempo para que tus devs programen",
+    qa_v2_desc: "Elimina pruebas manuales repetitivas en cada sprint con automatización E2E y validación de APIs.",
+    qa_v3_title: "Visibilidad clara de fallos",
+    qa_v3_desc: "Informes objetivos con logs, capturas y pasos exactos para reproducir y corregir bugs rápidamente.",
+    qa_stack_title: "Stack & Herramientas de Ingeniería",
+    st_g1: "Automatización E2E & Web",
+    st_g2: "APIs & Backend",
+    st_g3: "CI/CD & Reportes",
+    st_g4: "Proceso & Gestión",
+    pr_1_t: "Diagnóstico (24h–48h)",
+    pr_1_d: "Mapeo de flujos críticos y arquitectura actual.",
+    pr_2_t: "Ejecución & Scripts",
+    pr_2_d: "Creación de pruebas limpias o ciclos exploratorios.",
+    pr_3_t: "Entrega en Repositorio",
+    pr_3_d: "Código integrado en tu CI/CD con documentación.",
     web_kicker: "// DESARROLLO WEB PARA NEGOCIOS",
     web_title: "Webs Profesionales Construidas con Rigor de Ingeniería",
     web_subtitle: "A diferencia de webs genéricas que van lentas o fallan en el móvil, cada página se desarrolla limpia, rápida y probada en distintos dispositivos.",
@@ -165,7 +200,7 @@ const translations = {
   }
 };
 
-let currentLang = "pt";
+let currentLang = "es";
 
 function applyLanguage(lang) {
   currentLang = lang;
@@ -240,3 +275,6 @@ function submitLead(event) {
   closeModal();
   event.target.reset();
 }
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+applyLanguage(currentLang);
+document.getElementById("currentYear").textContent = new Date().getFullYear();
