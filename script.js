@@ -1,5 +1,4 @@
-// Substitua pelo seu número com DDI e DDD (ex: "34600000000" ou "5511999999999")
-const WHATSAPP_NUMBER = "34600000000";
+const WHATSAPP_NUMBER = "34610503181";
 
 const translations = {
   pt: {
