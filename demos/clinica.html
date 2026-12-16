@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitalis Clínica Dental y Salud | Proyecto Demostrativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ffffff; color: #0f172a; line-height: 1.65; }
+    .demo-bar { background: #090d16; color: #e2e8f0; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; }
+    .demo-bar a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+    .demo-tag { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 16px; }
+    .brand { font-weight: 800; font-size: 1.2rem; color: #0f766e; text-decoration: none; }
+    .nav-menu { display: flex; gap: 24px; }
+    .nav-menu a { text-decoration: none; color: #334155; font-size: 0.92rem; font-weight: 600; }
+    .nav-menu a:hover { color: #0f766e; }
+    .btn-main { background: #0f766e; color: #ffffff; border: none; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-main:hover { background: #115e59; }
+    .btn-soft { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; text-decoration: none; display: inline-block; }
+    .hero { padding: 68px 0; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center; }
+    .badge { display: inline-block; background: #ccfbf1; color: #0f766e; font-weight: 700; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.14; font-weight: 800; margin-bottom: 16px; color: #0f172a; }
+    .hero p { color: #475569; font-size: 1.04rem; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-photo { width: 100%; height: 390px; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 48px rgba(15, 118, 110, 0.14); }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+    .stats-row strong { display: block; font-size: 1.35rem; color: #0f766e; }
+    .stats-row span { font-size: 0.82rem; color: #64748b; }
+    .section { padding: 76px 0; }
+    .section-bg { background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .sec-head { max-width: 640px; margin-bottom: 40px; }
+    .sec-head span { color: #0d9488; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-size: 2rem; font-weight: 800; margin: 6px 0 10px; }
+    .sec-head p { color: #64748b; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: #475569; font-size: 0.92rem; }
+    .price-tag { display: inline-block; margin-top: 14px; font-weight: 700; color: #0f766e; font-size: 0.88rem; }
+    .review-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; }
+    .stars { color: #f59e0b; margin-bottom: 10px; font-size: 0.95rem; }
+    .review-card p { font-style: italic; color: #334155; margin-bottom: 14px; font-size: 0.94rem; }
+    .review-card strong { font-size: 0.88rem; color: #0f172a; }
+    .booking-box { background: #0f766e; color: #ffffff; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .booking-form { background: #ffffff; color: #0f172a; padding: 24px; border-radius: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .booking-form input, .booking-form select { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
+    .confirm-msg { display: none; background: #dcfce7; color: #166534; padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+    footer { background: #0f172a; color: #94a3b8; padding: 32px 0; font-size: 0.86rem; }
+    @media (max-width: 880px) { .nav-menu { display: none; } .hero-grid, .grid-3, .booking-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="demo-bar">
+  <div><span class="demo-tag">PROYECTO DEMOSTRATIVO</span> Clínica Vitalis — Creado por <strong>Oliver Digital Web</strong></div>
+  <a href="../index.html#demos">← Volver al catálogo principal</a>
+</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#" class="brand">✦ Vitalis Clínica Dental & Salud</a>
+    <nav class="nav-menu">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#cita">Pedir Cita</a>
+    </nav>
+    <a href="#cita" class="btn-main">Reservar Cita</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">★★★★★ 4,9 (320+ pacientes en Google)</span>
+      <h1>Tu sonrisa y tu bienestar en manos de especialistas</h1>
+      <p>Odontología conservadora, estética dental y fisioterapia en un espacio tranquilo, puntual y con planes de tratamiento transparentes desde la primera visita.</p>
+      <div class="hero-actions">
+        <a href="#cita" class="btn-main">Pedir primera revisión →</a>
+        <a href="#tratamientos" class="btn-soft">Ver tratamientos</a>
+      </div>
+      <div class="stats-row">
+        <div><strong>+12 años</strong><span>Experiencia clínica</span></div>
+        <div><strong>0 esperas</strong><span>Cita con hora asignada</span></div>
+        <div><strong>Financiación</strong><span>Cuotas a medida</span></div>
+      </div>
+    </div>
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Consulta odontológica moderna" />
+  </div>
+</section>
+
+<section id="tratamientos" class="section section-bg">
+  <div class="container">
+    <div class="sec-head">
+      <span>ESPECIALIDADES</span>
+      <h2>Tratamientos pensados para tu comodidad</h2>
+      <p>Diagnóstico digital y protocolos suaves para que vengas tranquilo y sepas qué incluye cada paso.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Odontología General y Prevención</h3>
+        <p>Limpiezas ultrasónicas, revisiones periódicas, empastes estéticos y cuidado periodontal completo.</p>
+        <span class="price-tag">Revisión y diagnóstico desde 0 €*</span>
+      </div>
+      <div class="card">
+        <h3>Ortodoncia Invisible y Estética</h3>
+        <p>Alineadores transparentes y carillas de porcelana con escáner 3D sin pastas incómodas.</p>
+        <span class="price-tag">Estudio inicial personalizado</span>
+      </div>
+      <div class="card">
+        <h3>Fisioterapia y Readaptación</h3>
+        <p>Sesiones individuales de terapia manual, descarga muscular y recuperación de lesiones deportivas.</p>
+        <span class="price-tag">Sesión de 50 min • Bono disponible</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span>PACIENTES REALES</span>
+      <h2>Lo que dicen quienes ya confían en nosotros</h2>
+    </div>
+    <div class="grid-3">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Siempre tenía miedo al dentista y aquí me explicaron todo con mucha paciencia. Puntuales al minuto."</p>
+        <strong>Lucía Martín • Paciente de estética dental</strong>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Fui por una contractura cervical que llevaba semanas molestándome y en tres sesiones noté un cambio enorme."</p>
+        <strong>Javier Ortega • Paciente de fisioterapia</strong>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Trato impecable, clínica limpia y presupuesto cerrado por escrito antes de empezar cualquier tratamiento."</p>
+        <strong>Carmen Velasco • Paciente familiar</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cita" class="section section-bg">
+  <div class="container">
+    <div class="booking-box">
+      <div>
+        <span class="badge" style="background: rgba(255,255,255,0.18); color: #ffffff;">CITA RÁPIDA</span>
+        <h2 style="font-size: 2rem; margin-bottom: 10px;">Solicita tu cita en menos de un minuto</h2>
+        <p style="opacity: 0.9; margin-bottom: 16px;">C. de Santiago, 42 • Lunes a Viernes de 09:00 a 20:00 • Tel: 983 000 111</p>
+        <p style="font-size: 0.85rem; opacity: 0.8;">*Simulación de solicitud dentro del proyecto demostrativo.</p>
+      </div>
+      <form class="booking-form" onsubmit="event.preventDefault(); document.getElementById('clinicaConfirm').style.display='block'; this.reset();">
+        <input type="text" placeholder="Nombre y apellidos" required />
+        <input type="tel" placeholder="Teléfono o WhatsApp (ej: 600 123 456)" required />
+        <select>
+          <option>Odontología / Revisión</option>
+          <option>Ortodoncia / Estética</option>
+          <option>Fisioterapia</option>
+        </select>
+        <button type="submit" class="btn-main" style="justify-content: center;">Solicitar cita ahora</button>
+        <div id="clinicaConfirm" class="confirm-msg">✓ Solicitud registrada en la demo. Nuestro equipo confirmaría tu hueco por teléfono.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div style="background:#0f172a; border-bottom:1px solid rgba(255,255,255,0.08); padding:18px 0;">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <span style="color:#94a3b8; font-size:0.86rem;">Estás viendo una demostración de <strong style="color:#f8fafc;">Oliver Digital Web</strong>.</span>
+    <a href="../index.html#demos" style="background:#38bdf8; color:#06101d; text-decoration:none; font-weight:700; padding:7px 14px; border-radius:7px; font-size:0.84rem;">← Volver a la página de Oliver Digital Web</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <span>Vitalis Clínica Dental & Salud (Modelo Demostrativo)</span>
+    <span>Diseñado por Oliver Digital Web</span>
+  </div>
+</footer>
+</body>
+</html>

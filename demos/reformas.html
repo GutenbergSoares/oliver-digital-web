@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RENOVATE Reformas e Instalaciones | Proyecto Demostrativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ffffff; color: #18181b; line-height: 1.65; }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
+    .demo-bar { background: #111827; color: #f8fafc; padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; border-bottom: 1px solid rgba(56,189,248,0.35); }
+    .demo-back-btn { background: #38bdf8; color: #06101d; text-decoration: none; font-weight: 700; padding: 6px 13px; border-radius: 7px; font-size: 0.82rem; }
+    .demo-back-btn:hover { background: #7dd3fc; }
+    .demo-tag { background: rgba(245, 158, 11, 0.22); color: #fcd34d; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.ref-nav { position: sticky; top: 0; z-index: 50; background: #ffffff; border-bottom: 1px solid #e4e4e7; }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 16px; }
+    .brand { font-size: 1.2rem; font-weight: 700; color: #18181b; text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: #3f3f46; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .btn-amber { background: #f59e0b; color: #18181b; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; display: inline-block; }
+    .btn-amber:hover { background: #d97706; color: #ffffff; }
+    .btn-dark { background: #18181b; color: #ffffff; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+    .hero { padding: 64px 0; background: #fafafa; border-bottom: 1px solid #e4e4e7; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center; }
+    .tag-amber { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 6px; margin-bottom: 14px; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.12; margin-bottom: 14px; }
+    .hero p { color: #52525b; font-size: 1.02rem; margin-bottom: 24px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero img { width: 100%; height: 360px; object-fit: cover; border-radius: 16px; }
+    .section { padding: 72px 0; scroll-margin-top: 84px; }
+    .section-soft { background: #fafafa; border-top: 1px solid #e4e4e7; border-bottom: 1px solid #e4e4e7; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+    .card { border: 1px solid #e4e4e7; border-radius: 14px; padding: 24px; background: #ffffff; }
+    .card span { font-size: 0.78rem; font-weight: 700; color: #d97706; display: block; margin-bottom: 8px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: #52525b; font-size: 0.92rem; }
+    .quote-box { background: #18181b; color: #ffffff; border-radius: 18px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .quote-form { background: #ffffff; color: #18181b; padding: 24px; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .quote-form input, .quote-form textarea { width: 100%; padding: 11px 12px; border: 1px solid #d4d4d8; border-radius: 8px; font-family: inherit; font-size: 0.9rem; }
+    .q-ok { display: none; background: #dcfce7; color: #166534; padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+    .bottom-return { background: #111827; color: #f8fafc; padding: 22px 0; }
+    .bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 850px) { .nav-links { display: none; } .hero-grid, .grid-3, .quote-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="demo-bar">
+  <div><span class="demo-tag">PROYECTO DEMOSTRATIVO</span> RENOVATE Reformas — Oliver Digital Web</div>
+  <a href="../index.html#demos" class="demo-back-btn">← Volver a Oliver Digital Web</a>
+</div>
+
+<header class="ref-nav">
+  <div class="container nav-wrap">
+    <a href="#" class="brand">■ RENOVATE Reformas</a>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#garantia">Garantía</a>
+      <a href="#presupuesto">Presupuesto</a>
+    </nav>
+    <a href="#presupuesto" class="btn-amber">Pedir Presupuesto</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="tag-amber">PRESUPUESTO SIN COMPROMISO • CUMPLIMIENTO DE PLAZOS</span>
+      <h1>Reformas integrales, cocinas y averías bien resueltas</h1>
+      <p>Coordinamos gremios, cumplimos fechas acordadas y dejamos cada vivienda o local limpio y listo para usar. Atención ágil en ciudad y alrededores.</p>
+      <div class="hero-btns">
+        <a href="#presupuesto" class="btn-amber">Solicitar presupuesto →</a>
+        <a href="#servicios" class="btn-dark">Ver servicios</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Cocina moderna reformada" />
+  </div>
+</section>
+
+<section id="servicios" class="section">
+  <div class="container">
+    <span class="tag-amber">LO QUE HACEMOS</span>
+    <h2 style="font-size: 1.95rem;">Servicios principales</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span>01 / VIVIENDAS Y LOCALES</span>
+        <h3>Reformas Integrales</h3>
+        <p>Distribución, albañilería, suelos, pintura y acabados coordinados bajo un único responsable de obra.</p>
+      </div>
+      <div class="card">
+        <span>02 / AGUA Y LUZ</span>
+        <h3>Fontanería y Electricidad</h3>
+        <p>Sustitución de tuberías, cuadros eléctricos, iluminación LED, grifería y resolución rápida de incidencias.</p>
+      </div>
+      <div class="card">
+        <span>03 / COCINAS Y BAÑOS</span>
+        <h3>Renovación de Estancias</h3>
+        <p>Modernización de cocinas y cuartos de baño con materiales resistentes y presupuestos desglosados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="garantia" class="section section-soft">
+  <div class="container">
+    <span class="tag-amber">COMPROMISO Y RESPALDO</span>
+    <h2 style="font-size: 1.95rem;">Garantía por escrito en cada trabajo</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span>GARANTÍA DE OBRA</span>
+        <h3>Respaldo en Materiales y Mano de Obra</h3>
+        <p>Cada reforma o instalación cuenta con garantía documentada y seguimiento post-entrega para tu tranquilidad.</p>
+      </div>
+      <div class="card">
+        <span>PRECIO CERRADO</span>
+        <h3>Sin Costes Ocultos ni Sorpresas</h3>
+        <p>Presupuesto detallado por partidas antes de empezar. Cualquier cambio adicional se consulta y aprueba por escrito.</p>
+      </div>
+      <div class="card">
+        <span>LIMPIEZA Y PLAZOS</span>
+        <h3>Fechas Acordadas y Entrega Limpia</h3>
+        <p>Planificación clara desde el día uno y retirada de restos al terminar para que puedas disfrutar el espacio al instante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="presupuesto" class="section">
+  <div class="container">
+    <div class="quote-box">
+      <div>
+        <span class="tag-amber">RESPUESTA RÁPIDA</span>
+        <h2 style="font-size: 1.9rem; margin-bottom: 10px;">Cuéntanos qué necesitas reformar</h2>
+        <p style="color: #d4d4d8; margin-bottom: 14px;">Presupuesto claro y orientativo sin compromiso. Ideal para captar clientes que buscan confianza local.</p>
+        <p style="font-size: 0.88rem; color: #a1a1aa;">✓ Garantía por escrito &nbsp;•&nbsp; ✓ Presupuesto sin compromiso</p>
+      </div>
+      <form class="quote-form" onsubmit="event.preventDefault(); document.getElementById('refOk').style.display='block'; this.reset();">
+        <input type="text" placeholder="Tu nombre" required />
+        <input type="tel" placeholder="Teléfono / WhatsApp" required />
+        <textarea rows="3" placeholder="Ej: Reforma de baño o cambio de suelo en piso de 80 m²..." required></textarea>
+        <button type="submit" class="btn-amber">Enviar solicitud de presupuesto</button>
+        <div id="refOk" class="q-ok">✓ Solicitud enviada correctamente en esta demostración.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-return">
+  <div class="container bottom-inner">
+    <span style="color:#94a3b8; font-size:0.86rem;">Estás viendo una demostración de <strong>Oliver Digital Web</strong>.</span>
+    <a href="../index.html#demos" class="demo-back-btn">← Volver a la página de Oliver Digital Web</a>
+  </div>
+</div>
+</body>
+</html>

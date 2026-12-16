@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONFORGE Club Fitness | Proyecto Demostrativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #09090b; color: #fafafa; line-height: 1.65; }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
+    .demo-bar { background: #111827; color: #f8fafc; padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; border-bottom: 1px solid rgba(56,189,248,0.35); }
+    .demo-back-btn { background: #38bdf8; color: #06101d; text-decoration: none; font-weight: 700; padding: 6px 13px; border-radius: 7px; font-size: 0.82rem; }
+    .demo-back-btn:hover { background: #7dd3fc; }
+    .demo-tag { background: rgba(234, 88, 12, 0.22); color: #fdba74; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.gym-nav { position: sticky; top: 0; z-index: 50; background: rgba(9, 9, 11, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 16px; }
+    .brand { font-size: 1.2rem; font-weight: 700; color: #fb923c; text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: #d4d4d8; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: #fb923c; }
+    .btn-orange { background: #ea580c; color: #ffffff; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; display: inline-block; }
+    .btn-orange:hover { background: #c2410c; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.22); color: #fafafa; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+    .hero { padding: 68px 0; background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.18), transparent 55%); }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center; }
+    .pill { display: inline-block; background: rgba(234, 88, 12, 0.16); color: #fdba74; font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: clamp(2.2rem, 4.3vw, 3.3rem); line-height: 1.1; margin-bottom: 16px; }
+    .hero p { color: #a1a1aa; font-size: 1.02rem; margin-bottom: 24px; }
+    .perks-strip { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.86rem; color: #e4e4e7; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero img { width: 100%; height: 370px; object-fit: cover; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1); }
+    .section { padding: 72px 0; border-top: 1px solid rgba(255,255,255,0.08); scroll-margin-top: 84px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+    .card { background: #141417; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: #a1a1aa; font-size: 0.92rem; margin-bottom: 16px; }
+    .plan-price { font-size: 1.8rem; font-weight: 800; color: #fb923c; margin-bottom: 16px; margin-top: auto; }
+    .plan-price span { font-size: 0.85rem; color: #a1a1aa; font-weight: 500; }
+    .trial-box { background: #141417; border: 1px solid rgba(234,88,12,0.4); border-radius: 18px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .trial-form { display: flex; flex-direction: column; gap: 12px; }
+    .trial-form input, .trial-form select { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #09090b; color: #ffffff; font-family: inherit; }
+    .t-ok { display: none; background: rgba(34,197,94,0.16); color: #86efac; padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+    .bottom-return { background: #111827; padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+    .bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 850px) { .nav-links { display: none; } .hero-grid, .grid-3, .trial-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="demo-bar">
+  <div><span class="demo-tag">PROYECTO DEMOSTRATIVO</span> IRONFORGE Club Fitness — Oliver Digital Web</div>
+  <a href="../index.html#demos" class="demo-back-btn">← Volver a Oliver Digital Web</a>
+</div>
+
+<header class="gym-nav">
+  <div class="container nav-wrap">
+    <a href="#" class="brand">⚡ IRONFORGE CLUB</a>
+    <nav class="nav-links">
+      <a href="#zonas">Zonas y Clases</a>
+      <a href="#planes">Planes y Cuotas</a>
+      <a href="#prueba">Pase de Prueba</a>
+    </nav>
+    <a href="#prueba" class="btn-orange">Pase de Prueba</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill">SIN PERMANENCIAS ABUSIVAS • HORARIO AMPLIO</span>
+      <h1>Tu gimnasio de fuerza, cardio y entrenamiento con acceso claro</h1>
+      <p>Equipamiento moderno, zonas bien distribuidas y cuotas transparentes sin letra pequeña. Entrena a tu ritmo desde el primer día con alta en minutos.</p>
+      <div class="hero-btns">
+        <a href="#prueba" class="btn-orange">Solicitar pase de prueba →</a>
+        <a href="#planes" class="btn-outline">Ver planes mensuales</a>
+      </div>
+      <div class="perks-strip">
+        <span>✓ Lun–Sáb 06:00–23:00</span>
+        <span>✓ Vestuarios y taquillas</span>
+        <span>✓ Alta rápida online</span>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80" alt="Entrenamiento en gimnasio" />
+  </div>
+</section>
+
+<section id="zonas" class="section">
+  <div class="container">
+    <span class="pill">INSTALACIONES</span>
+    <h2 style="font-size: 2rem;">Zonas diseñadas para entrenar sin esperas</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Peso Libre y Fuerza</h3>
+        <p>Racks, barras olímpicas, mancuernas y maquinaria guiada para entrenar con seguridad y progresión.</p>
+      </div>
+      <div class="card">
+        <h3>Cardio y Funcional</h3>
+        <p>Cintas, bicicletas, remos y zona abierta para movilidad, acondicionamiento y sesiones dirigidas.</p>
+      </div>
+      <div class="card">
+        <h3>Acompañamiento y Técnica</h3>
+        <p>Orientación inicial para adaptar ejercicios a tu nivel y evitar molestias desde la primera semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planes" class="section">
+  <div class="container">
+    <span class="pill">TARIFAS MENSUALES</span>
+    <h2 style="font-size: 2rem;">Elige tu plan</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Plan Básico</h3>
+        <p>Acceso en horario valle y uso completo de sala de fitness.</p>
+        <div class="plan-price">29,90 € <span>/ mes</span></div>
+        <a href="#prueba" class="btn-outline" style="text-align:center;">Probar este plan</a>
+      </div>
+      <div class="card" style="border-color: #ea580c;">
+        <h3>Plan Club Total</h3>
+        <p>Acceso en cualquier horario, clases dirigidas y taquilla de uso diario.</p>
+        <div class="plan-price">39,90 € <span>/ mes</span></div>
+        <a href="#prueba" class="btn-orange" style="text-align:center;">Probar este plan</a>
+      </div>
+      <div class="card">
+        <h3>Plan Club + Acompañante</h3>
+        <p>Todo el acceso del Plan Club más invitaciones mensuales para entrenar acompañado.</p>
+        <div class="plan-price">49,90 € <span>/ mes</span></div>
+        <a href="#prueba" class="btn-outline" style="text-align:center;">Probar este plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prueba" class="section">
+  <div class="container">
+    <div class="trial-box">
+      <div>
+        <span class="pill">VISITA O PRUEBA</span>
+        <h2 style="font-size: 1.9rem; margin-bottom: 10px;">Ven a ver el club y prueba una sesión</h2>
+        <p style="color: #a1a1aa;">P.º de Zorrilla, 105 • Déjanos tus datos y te confirmamos horario para conocer las instalaciones.</p>
+      </div>
+      <form class="trial-form" onsubmit="event.preventDefault(); document.getElementById('gymOk').style.display='block'; this.reset();">
+        <input type="text" placeholder="Tu nombre y apellidos" required />
+        <input type="tel" placeholder="Teléfono o WhatsApp" required />
+        <select>
+          <option>Mañanas (06:00 – 14:00)</option>
+          <option>Tardes / Noches (14:00 – 23:00)</option>
+          <option>Cualquier horario</option>
+        </select>
+        <button type="submit" class="btn-orange">Solicitar pase de prueba</button>
+        <div id="gymOk" class="t-ok">✓ Pase de prueba simulado correctamente en esta demostración.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-return">
+  <div class="container bottom-inner">
+    <span style="color:#94a3b8; font-size:0.86rem;">Estás viendo una demostración de <strong>Oliver Digital Web</strong>.</span>
+    <a href="../index.html#demos" class="demo-back-btn">← Volver a la página de Oliver Digital Web</a>
+  </div>
+</div>
+</body>
+</html>

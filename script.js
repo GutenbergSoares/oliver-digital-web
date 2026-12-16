@@ -1,202 +1,282 @@
+// Sustituye por tu número con código de país y sin signos "+" ni espacios (ej: "34600000000")
 const WHATSAPP_NUMBER = "34610503181";
 
 const translations = {
-  pt: {
-    brand_sub: "por Gutenberg",
-    nav_qa: "QA & Automação",
-    nav_web: "Criação de Sites",
-    nav_about: "Diferencial Técnico",
-    nav_cta: "Falar Agora",
-    hero_badge: "Consultoria Independente • Remoto & Sob Demanda",
-    hero_title: "Engenharia de Qualidade (QA) e Desenvolvimento Web de Alta Performance.",
-    hero_desc: "Ajudamos empresas de tecnologia a escalar sem bugs através de testes automatizados sob demanda, e criamos sites profissionais rápidos e validados para pequenos negócios.",
-    path1_tag: "Para Empresas de Tecnologia & Startups",
-    path1_title: "QA Pontual & Automação de Testes",
-    path1_desc: "Reduza falhas em produção com suítes E2E (Selenium/ Playwright), testes regressivos e QA sob demanda sem custos de contratação fixa.",
-    path1_cta: "Ver modelos de contratação →",
-    path2_tag: "Para Pequenos Negócios & Profissionais",
-    path2_title: "Criação de Sites & Landing Pages",
-    path2_desc: "Sites modernos, ultrarrápidos, responsivos e testados com rigor de engenharia para atrair clientes e passar credibilidade.",
-    path2_cta: "Ver pacotes de sites →",
-    qa_kicker: "// ENGENHARIA DE QUALIDADE B2B",
-    qa_title: "QA & Automação Sob Demanda para Times Ágeis",
-    qa_subtitle: "Ideal para startups, software houses e empresas que precisam acelerar entregas sem comprometer a estabilidade do produto.",
-    qa_c1_badge: "Porta de Entrada",
-    qa_c1_title: "Pacote Sprint / QA Pontual",
-    qa_c1_desc: "Banco de horas fechado (20h ou 40h) para validar uma entrega crítica, homologar releases ou executar testes exploratórios antes do lançamento.",
-    qa_c1_f1: "Relatório detalhado de bugs com evidências",
-    qa_c1_f2: "Testes funcionais, usabilidade e responsividade",
-    qa_c1_f3: "Sem compromisso mensal de longo prazo",
-    qa_c1_btn: "Agendar Call de 15 min",
-    qa_c2_badge: "Mais Procurado",
-    qa_c2_title: "Projeto de Automação E2E",
-    qa_c2_desc: "Estruturação completa da arquitetura de testes automatizados cobrindo os fluxos críticos do seu negócio (login, checkout, cadastros e APIs).",
-    qa_c2_f1: "Escopo fechado por fluxos mapeados",
-    qa_c2_f2: "Integração na esteira CI/CD (GitHub/GitLab)",
-    qa_c2_f3: "Documentação e treinamento para o time",
-    qa_c2_btn: "Solicitar Proposta Técnica",
-    qa_c3_badge: "Recorrência Mensal",
-    qa_c3_title: "QA Dedicado (Retainer)",
-    qa_c3_desc: "Acompanhamento contínuo nas suas sprints semanais para manutenção dos scripts automatizados, testes de novas features e prevenção de regressões.",
-    qa_c3_f1: "Horas mensais reservadas para sua equipe",
-    qa_c3_f2: "Participação em dailies e refinamentos",
-    qa_c3_f3: "Manutenção contínua da suíte de testes",
-    qa_c3_btn: "Consultar Disponibilidade",
-    qa_v1_title: "Deploys sem medo de regressão",
-    qa_v1_desc: "Suítes automatizadas validam os fluxos principais antes que qualquer alteração chegue ao cliente final.",
-    qa_v2_title: "Mais tempo para seus devs codarem",
-    qa_v2_desc: "Elimine testes manuais repetitivos a cada sprint com automação de interface (E2E) e validação de APIs.",
-    qa_v3_title: "Visibilidade clara de falhas",
-    qa_v3_desc: "Relatórios objetivos com logs, capturas de tela e passos exatos para reproduzir e corrigir bugs rapidamente.",
-    qa_stack_title: "Stack & Ferramentas de Engenharia",
-    st_g1: "Automação E2E & Web",
-    st_g2: "APIs & Backend",
-    st_g3: "CI/CD & Relatórios",
-    st_g4: "Processo & Gestão",
-    pr_1_t: "Diagnóstico (24h–48h)",
-    pr_1_d: "Mapeamento dos fluxos críticos e arquitetura atual.",
-    pr_2_t: "Execução & Scripts",
-    pr_2_d: "Criação de testes limpos ou ciclos exploratórios.",
-    pr_3_t: "Entrega no Repositório",
-    pr_3_d: "Código integrado ao seu CI/CD com documentação.",
-    footer_copy: "Oliver Tech & QA — Gutenberg. Todos os direitos reservados.",
-    web_kicker: "// DESENVOLVIMENTO WEB PARA NEGÓCIOS",
-    web_title: "Sites Profissionais Construídos com Rigor de Engenharia",
-    web_subtitle: "Diferente de sites genéricos que travam ou quebram no celular, cada página é desenvolvida limpa, rápida e testada em múltiplos dispositivos.",
-    web_c1_badge: "Rápido & Direto",
-    web_c1_title: "Landing Page de Conversão",
-    web_c1_desc: "Página única focada em transformar visitantes em contatos diretos no seu WhatsApp. Ideal para autônomos, clínicas, advogados e serviços locais.",
-    web_c1_f1: "Botão direto para WhatsApp e formulários",
-    web_c1_f2: "100% adaptada para celulares e tablets",
-    web_c1_f3: "Carregamento ultrarrápido",
-    web_c1_btn: "Orçar no WhatsApp",
-    web_c2_badge: "Completo",
-    web_c2_title: "Site Institucional Profissional",
-    web_c2_desc: "Estrutura completa com múltiplas seções, portfólio de serviços, prova social, mapa de localização e suporte multilíngue opcional.",
-    web_c2_f1: "Design sob medida com a identidade da marca",
-    web_c2_f2: "SEO técnico básico para aparecer no Google",
-    web_c2_f3: "Certificado SSL (HTTPS) e alta segurança",
-    web_c2_btn: "Orçar no WhatsApp",
-    web_c3_badge: "Otimização",
-    web_c3_title: "Redesign & Auditoria QA Web",
-    web_c3_desc: "Já tem um site lento, desatualizado ou com falhas no celular? Modernizamos o visual e corrigimos erros técnicos que afastam clientes.",
-    web_c3_f1: "Correção de links quebrados e layout mobile",
-    web_c3_f2: "Otimização de velocidade e imagens",
-    web_c3_f3: "Validação completa cross-browser",
-    web_c3_btn: "Avaliar Meu Site Atual",
-    about_kicker: "// POR QUE CONTRATAR",
-    about_title: "O Olhar de um Engenheiro de Testes em Cada Entrega",
-    about_desc: "Sou <strong>Gutenberg</strong>, fundador da <strong>Oliver Tech & QA</strong>. Minha atuação une a mentalidade analítica da Engenharia de Qualidade de Software com o desenvolvimento web prático. Seja automatizando fluxos complexos para empresas de tecnologia ou colocando o site de um pequeno negócio no ar, o compromisso é o mesmo: código limpo, comunicação direta e zero surpresas em produção.",
-    stat_1: "Foco em Qualidade & Performance",
-    stat_2: "Atendimento Bilíngue",
-    stat_3: "Flexibilidade Sob Demanda",
-    footer_copy: "© 2026 Oliver Tech & QA — Gutenberg. Todos os direitos reservados.",
-    modal_kicker: "// CONTATO DIRETO",
-    modal_title: "Agendar Conversa Rápida",
-    modal_desc: "Preencha os dados abaixo para iniciarmos a conversa diretamente pelo WhatsApp com o contexto do seu projeto.",
-    form_name: "Seu Nome / Empresa",
-    form_service: "Interesse",
-    form_msg: "Breve resumo da necessidade",
-    form_submit: "Continuar no WhatsApp →",
-    default_service: "Consultoria Geral (QA / Web)"
-  },
   es: {
-    brand_sub: "por Gutenberg",
-    nav_qa: "QA & Automatización",
-    nav_web: "Creación de Webs",
-    nav_about: "Diferencial Técnico",
-    nav_cta: "Hablar Ahora",
-    hero_badge: "Consultoría Independiente • Remoto & Bajo Demanda",
-    hero_title: "Ingeniería de Calidad (QA) y Desarrollo Web de Alto Rendimiento.",
-    hero_desc: "Ayudamos a empresas tecnológicas a escalar sin bugs mediante pruebas automatizadas bajo demanda, y creamos webs profesionales rápidas y validadas para pequeños negocios.",
-    path1_tag: "Para Empresas Tech & Startups",
-    path1_title: "QA Puntual & Automatización de Pruebas",
-    path1_desc: "Reduce fallos en producción con suites E2E (Selenium / Playwright), pruebas de regresión y QA bajo demanda sin costes de contratación fija.",
-    path1_cta: "Ver modelos de contratación →",
-    path2_tag: "Para Pequeños Negocios & Profesionales",
-    path2_title: "Creación de Webs & Landing Pages",
-    path2_desc: "Webs modernas, ultrarrápidas, adaptables al móvil y probadas con rigor de ingeniería para captar clientes y generar confianza.",
-    path2_cta: "Ver paquetes de webs →",
-    qa_kicker: "// INGENIERÍA DE CALIDAD B2B",
-    qa_title: "QA & Automatización Bajo Demanda para Equipos Ágiles",
-    qa_subtitle: "Ideal para startups, software houses y empresas que necesitan acelerar entregas sin comprometer la estabilidad del producto.",
-    qa_c1_badge: "Puerta de Entrada",
-    qa_c1_title: "Pack Sprint / QA Puntual",
-    qa_c1_desc: "Bolsa de horas cerrada (20h o 40h) para validar una entrega crítica, homologar releases o ejecutar pruebas exploratorias antes del lanzamiento.",
-    qa_c1_f1: "Informe detallado de bugs con evidencias",
-    qa_c1_f2: "Pruebas funcionales, usabilidad y responsive",
-    qa_c1_f3: "Sin compromiso mensual a largo plazo",
-    qa_c1_btn: "Agendar Call de 15 min",
-    qa_c2_badge: "Más Solicitado",
-    qa_c2_title: "Proyecto de Automatización E2E",
-    qa_c2_desc: "Diseño completo de la arquitectura de pruebas automatizadas cubriendo los flujos críticos de tu negocio (login, checkout, registros y APIs).",
-    qa_c2_f1: "Alcance cerrado por flujos mapeados",
-    qa_c2_f2: "Integración en CI/CD (GitHub/GitLab)",
-    qa_c2_f3: "Documentación y formación para el equipo",
-    qa_c2_btn: "Solicitar Propuesta Técnica",
-    qa_c3_badge: "Recurrencia Mensual",
-    qa_c3_title: "QA Dedicado (Retainer)",
-    qa_c3_desc: "Seguimiento continuo en tus sprints semanales para mantenimiento de scripts automatizados, pruebas de nuevas funciones y prevención de regresiones.",
-    qa_c3_f1: "Horas mensuales reservadas para tu equipo",
-    qa_c3_f2: "Participación en dailies y refinamientos",
-    qa_c3_f3: "Mantenimiento continuo de la suite de pruebas",
-    qa_c3_btn: "Consultar Disponibilidad",
-    qa_v1_title: "Deploys sin miedo a regresiones",
-    qa_v1_desc: "Suites automatizadas validan los flujos principales antes de que cualquier cambio llegue al cliente final.",
-    qa_v2_title: "Más tiempo para que tus devs programen",
-    qa_v2_desc: "Elimina pruebas manuales repetitivas en cada sprint con automatización E2E y validación de APIs.",
-    qa_v3_title: "Visibilidad clara de fallos",
-    qa_v3_desc: "Informes objetivos con logs, capturas y pasos exactos para reproducir y corregir bugs rápidamente.",
-    qa_stack_title: "Stack & Herramientas de Ingeniería",
-    st_g1: "Automatización E2E & Web",
-    st_g2: "APIs & Backend",
-    st_g3: "CI/CD & Reportes",
-    st_g4: "Proceso & Gestión",
-    pr_1_t: "Diagnóstico (24h–48h)",
-    pr_1_d: "Mapeo de flujos críticos y arquitectura actual.",
-    pr_2_t: "Ejecución & Scripts",
-    pr_2_d: "Creación de pruebas limpias o ciclos exploratorios.",
-    pr_3_t: "Entrega en Repositorio",
-    pr_3_d: "Código integrado en tu CI/CD con documentación.",
-    web_kicker: "// DESARROLLO WEB PARA NEGOCIOS",
-    web_title: "Webs Profesionales Construidas con Rigor de Ingeniería",
-    web_subtitle: "A diferencia de webs genéricas que van lentas o fallan en el móvil, cada página se desarrolla limpia, rápida y probada en distintos dispositivos.",
-    web_c1_badge: "Rápido & Directo",
-    web_c1_title: "Landing Page de Conversión",
-    web_c1_desc: "Página única enfocada en convertir visitas en contactos directos por WhatsApp. Ideal para autónomos, clínicas, despachos y servicios locales.",
-    web_c1_f1: "Botón directo a WhatsApp y formularios",
-    web_c1_f2: "100% adaptada a móviles y tablets",
-    web_c1_f3: "Carga ultrarrápida",
-    web_c1_btn: "Pedir Presupuesto WhatsApp",
-    web_c2_badge: "Completo",
-    web_c2_title: "Web Corporativa Profesional",
-    web_c2_desc: "Estructura completa con varias secciones, catálogo de servicios, prueba social, mapa de ubicación y soporte multiidioma opcional.",
-    web_c2_f1: "Diseño a medida con la identidad de marca",
-    web_c2_f2: "SEO técnico básico para aparecer en Google",
-    web_c2_f3: "Certificado SSL (HTTPS) y alta seguridad",
-    web_c2_btn: "Pedir Presupuesto WhatsApp",
-    web_c3_badge: "Optimización",
-    web_c3_title: "Rediseño & Auditoría QA Web",
-    web_c3_desc: "¿Ya tienes una web lenta, anticuada o con fallos en el móvil? Modernizamos el diseño y corregimos errores técnicos que frenan clientes.",
-    web_c3_f1: "Corrección de enlaces rotos y diseño móvil",
-    web_c3_f2: "Optimización de velocidad e imágenes",
-    web_c3_f3: "Validación completa cross-browser",
-    web_c3_btn: "Revisar Mi Web Actual",
-    about_kicker: "// POR QUÉ CONTRATAR",
-    about_title: "La Visión de un Ingeniero de Pruebas en Cada Entrega",
-    about_desc: "Soy <strong>Gutenberg</strong>, fundador de <strong>Oliver Tech & QA</strong>. Combino la mentalidad analítica de la Ingeniería de Calidad de Software con el desarrollo web práctico. Ya sea automatizando flujos críticos para empresas tecnológicas o lanzando la web de un pequeño negocio, el compromiso es el mismo: código limpio, comunicación directa y cero sorpresas en producción.",
-    stat_1: "Enfoque en Calidad & Rendimiento",
-    stat_2: "Atención Bilingüe",
-    stat_3: "Flexibilidad Bajo Demanda",
-    footer_copy: "© 2026 Oliver Tech & QA — Gutenberg. Todos los derechos reservados.",
-    modal_kicker: "// CONTACTO DIRECTO",
-    modal_title: "Agendar Conversación Rápida",
-    modal_desc: "Completa los datos para iniciar la conversación directamente por WhatsApp con el contexto de tu proyecto.",
-    form_name: "Tu Nombre / Empresa",
-    form_service: "Interés",
-    form_msg: "Breve resumen de la necesidad",
-    form_submit: "Continuar en WhatsApp →",
-    default_service: "Consultoría General (QA / Web)"
+    brand_sub: "Estudio Web & Conversión",
+    nav_diff: "Antes vs. Después",
+    nav_demos: "Proyectos Demo",
+    nav_prices: "Paquetes",
+    nav_process: "Cómo Trabajamos",
+    pack_selected_tag: "✓ Seleccionado",
+    selected_label: "Paquete seleccionado:",
+    selected_cta: "Enviar selección por WhatsApp →",
+    nav_cta: "WhatsApp",
+    hero_badge: "Diseño a medida • Rápidas • Adaptadas a la normativa española",
+    hero_title: "Transformamos visitas en clientes con páginas web modernas, seguras y rápidas.",
+    hero_desc: "Cada negocio tiene su propia personalidad. Creamos webs con diseño único para cada sector, optimizadas para móvil, con botón directo a WhatsApp y revisadas con pruebas de calidad (QA).",
+    hero_btn_demos: "Ver proyectos demostrativos",
+    hero_btn_prices: "Ver paquetes y precios",
+    demos_kicker: "CATÁLOGO DE EJEMPLOS",
+    demos_title: "Proyectos Demostrativos",
+    demos_subtitle: "Modelos demostrativos con estilos visuales totalmente distintos. Haz clic en cualquiera para abrir y navegar por la web completa.",
+    demo_badge: "Proyecto Demostrativo",
+    demo_cta: "Abrir demostración completa →",
+    g1_title: "01. Clínica y salud",
+    g1_desc: "Fisioterapia, dentistas, psicólogos y clínicas médicas.",
+    g2_title: "02. Restaurantes",
+    g2_desc: "Cartas digitales, reservas de mesa, ubicación y contacto.",
+    g3_title: "03. Servicios y reformas",
+    g3_desc: "Electricistas, fontaneros, reformas y servicios técnicos.",
+    g4_title: "04. Profesionales autónomos",
+    g4_desc: "Entrenadores personales, consultores y prestadores de servicios.",
+    comp_kicker: "SEGURIDAD Y CONVERSIÓN",
+    comp_title: "La diferencia en el móvil: Antes vs. Después",
+    comp_subtitle: "Así transformamos una presencia web anticuada o insegura en una página pensada para generar confianza y recibir consultas reales.",
+    comp_bad_badge: "✕ Web antigua o sin optimizar",
+    comp_bad_h: "BIENVENIDOS A NUESTRA PÁGINA WEB OFICIAL",
+    comp_bad_p: "Texto muy pequeño difícil de leer en el móvil, sin botón directo de WhatsApp y con menú desordenado que obliga a hacer zoom...",
+    comp_bad_form: "Formulario largo que falla en móviles",
+    comp_bad_1: "El cliente tiene que hacer zoom para leer",
+    comp_bad_2: "Tarda en cargar y muestra aviso de 'No seguro'",
+    comp_bad_3: "Sin botón rápido de WhatsApp o llamada",
+    comp_good_badge: "✓ Optimizada por Oliver Digital Web",
+    comp_good_tag: "Atención Rápida • Seguro HTTPS",
+    comp_good_h: "Reformas y Servicios en 24h",
+    comp_good_p: "Presupuesto claro, reseñas reales y contacto en un clic desde cualquier teléfono.",
+    comp_good_btn: "Pedir presupuesto por WhatsApp",
+    comp_good_1: "Lectura perfecta y carga instantánea en móviles",
+    comp_good_2: "Certificado SSL (HTTPS) y aviso de cookies legal",
+    comp_good_3: "Revisada con pruebas de calidad (QA) antes de publicar",
+    prices_kicker: "INVERSIÓN CLARA",
+    prices_title: "Paquetes de Desarrollo Web",
+    prices_subtitle: "Rangos de precios transparentes según alcance. Cada web se entrega revisada, adaptada al móvil y con aviso legal de cookies.",
+    pack_btn: "Consultar por WhatsApp",
+    p1_badge: "Inicio rápido",
+    p1_title: "Landing Page",
+    p1_desc: "Para quien necesita presentar un servicio y recibir contactos.",
+    p1_f1: "Una página.",
+    p1_f2: "Diseño responsivo.",
+    p1_f3: "Formulario o WhatsApp.",
+    p1_f4: "SEO básico.",
+    p2_badge: "Principal oferta",
+    p2_title: "Sitio Profesional",
+    p2_desc: "Para empresas que quieren una presencia digital completa.",
+    p2_f1: "Hasta 5 páginas.",
+    p2_f2: "Diseño personalizado.",
+    p2_f3: "Servicios y presentación de la empresa.",
+    p2_f4: "Formulario de contacto.",
+    p2_f5: "SEO básico.",
+    p3_badge: "Proyecto avanzado",
+    p3_title: "Sitio Premium",
+    p3_desc: "Para negocios que precisan de más funcionalidades.",
+    p3_f1: "Hasta 8–10 páginas.",
+    p3_f2: "Diseño más elaborado.",
+    p3_f3: "Integraciones adicionales.",
+    p3_f4: "Optimización de desempeño.",
+    p3_f5: "Funcionalidades específicas según presupuesto.",
+    proc_kicker: "SIN COMPLICACIONES",
+    proc_title: "¿Cómo encargar tu página web?",
+    s1_title: "Elige un estilo y escríbenos",
+    s1_desc: "Cuéntanos por WhatsApp o email qué hace tu negocio y qué modelo demostrativo te gustó más.",
+    s2_title: "Envías tus textos y fotos",
+    s2_desc: "Si no tienes textos listos, te ayudamos a redactarlos para que sean claros y atractivos para tus clientes.",
+    s3_title: "Revisas y publicamos",
+    s3_desc: "Te enviamos un enlace privado para que veas el resultado, hacemos los últimos ajustes y la ponemos online.",
+    cta_title: "¿Hablamos sobre la web de tu negocio?",
+    cta_desc: "Respuesta rápida sin compromiso por WhatsApp o correo electrónico.",
+    cta_ws: "Escribir por WhatsApp",
+    cta_email: "Enviar Email",
+    footer_copy: "Oliver Digital Web — Todos los derechos reservados.",
+    footer_cookies: "Configurar Cookies",
+    cookie_text: "Utilizamos cookies técnicas propias para recordar tu preferencia de idioma y mejorar la experiencia de navegación. Puedes aceptar o rechazar las cookies no esenciales.",
+    cookie_reject: "Rechazar",
+    cookie_accept: "Aceptar cookies",
+    ws_prefix: "¡Hola! Vi el catálogo de Oliver Digital Web y me gustaría consultar sobre:"
+  },
+  pt: {
+    brand_sub: "Estúdio Web & Conversão",
+    nav_diff: "Antes vs. Depois",
+    nav_demos: "Projetos Demo",
+    nav_prices: "Pacotes",
+    nav_process: "Como Trabalhamos",
+    nav_cta: "WhatsApp",
+    pack_selected_tag: "✓ Selecionado",
+    selected_label: "Pacote selecionado:",
+    selected_cta: "Enviar seleção no WhatsApp →",
+    hero_badge: "Design sob medida • Rápidos • Adequados à legislação",
+    hero_title: "Transformamos visitas em clientes com sites modernos, seguros e rápidos.",
+    hero_desc: "Cada negócio tem sua própria personalidade. Criamos sites com identidade única para cada segmento, rápidos no celular, com botão direto para WhatsApp e revisados com testes de qualidade (QA).",
+    hero_btn_demos: "Ver projetos demonstrativos",
+    hero_btn_prices: "Ver pacotes e preços",
+    demos_kicker: "CATÁLOGO DE EXEMPLOS",
+    demos_title: "Projetos Demonstrativos",
+    demos_subtitle: "Modelos demonstrativos com estilos visuais bem diferentes. Clique em qualquer um para abrir e navegar na página completa.",
+    demo_badge: "Projeto Demonstrativo",
+    demo_cta: "Abrir demonstração completa →",
+    g1_title: "01. Clínica e saúde",
+    g1_desc: "Fisioterapia, dentistas, psicólogos e clínicas médicas.",
+    g2_title: "02. Restaurantes",
+    g2_desc: "Cardápios digitais, reservas de mesa, localização e contato.",
+    g3_title: "03. Serviços e reformas",
+    g3_desc: "Eletricistas, encanadores, reformas e serviços técnicos.",
+    g4_title: "04. Profissionais autônomos",
+    g4_desc: "Personal trainers, consultores e prestadores de serviços.",
+    comp_kicker: "SEGURANÇA E CONVERSÃO",
+    comp_title: "A diferença no celular: Antes vs. Depois",
+    comp_subtitle: "Veja como transformamos um site antigo ou inseguro em uma página pensada para gerar confiança e receber contatos reais.",
+    comp_bad_badge: "✕ Site antigo ou sem otimização",
+    comp_bad_h: "BEM-VINDO AO NOSSO SITE OFICIAL",
+    comp_bad_p: "Texto muito pequeno difícil de ler no celular, sem botão direto de WhatsApp e com menu confuso que obriga a dar zoom...",
+    comp_bad_form: "Formulário longo que falha no celular",
+    comp_bad_1: "O cliente precisa dar zoom para conseguir ler",
+    comp_bad_2: "Demora a carregar e mostra aviso de 'Não seguro'",
+    comp_bad_3: "Sem botão rápido de WhatsApp ou chamada",
+    comp_good_badge: "✓ Otimizado pela Oliver Digital Web",
+    comp_good_tag: "Atendimento Rápido • Seguro HTTPS",
+    comp_good_h: "Reformas e Serviços em 24h",
+    comp_good_p: "Orçamento claro, avaliações reais e contato em um clique direto do celular.",
+    comp_good_btn: "Pedir orçamento no WhatsApp",
+    comp_good_1: "Leitura perfeita e carregamento instantâneo no celular",
+    comp_good_2: "Certificado SSL (HTTPS) e aviso de cookies incluído",
+    comp_good_3: "Revisado com testes de qualidade (QA) antes de publicar",
+    prices_kicker: "INVESTIMENTO CLARO",
+    prices_title: "Pacotes de Desenvolvimento Web",
+    prices_subtitle: "Faixas de preço transparentes conforme o escopo. Cada site é entregue revisado, rápido no celular e com aviso de cookies.",
+    pack_btn: "Consultar no WhatsApp",
+    p1_badge: "Início rápido",
+    p1_title: "Landing Page",
+    p1_desc: "Para quem precisa apresentar um serviço e receber contatos.",
+    p1_f1: "Uma página.",
+    p1_f2: "Design responsivo.",
+    p1_f3: "Formulário ou WhatsApp.",
+    p1_f4: "SEO básico.",
+    p2_badge: "Principal oferta",
+    p2_title: "Site Profissional",
+    p2_desc: "Para empresas que querem uma presença digital completa.",
+    p2_f1: "Até 5 páginas.",
+    p2_f2: "Design personalizado.",
+    p2_f3: "Serviços e apresentação da empresa.",
+    p2_f4: "Formulário de contato.",
+    p2_f5: "SEO básico.",
+    p3_badge: "Projeto avançado",
+    p3_title: "Site Premium",
+    p3_desc: "Para negócios que precisam de mais funcionalidades.",
+    p3_f1: "Até 8–10 páginas.",
+    p3_f2: "Design mais elaborado.",
+    p3_f3: "Integrações adicionais.",
+    p3_f4: "Otimização de desempenho.",
+    p3_f5: "Funcionalidades específicas conforme orçamento.",
+    proc_kicker: "SEM COMPLICAÇÃO",
+    proc_title: "Como encomendar o seu site?",
+    s1_title: "Escolha um estilo e fale conosco",
+    s1_desc: "Conte por WhatsApp ou e-mail o que o seu negócio faz e qual modelo demonstrativo você mais gostou.",
+    s2_title: "Envie seus textos e fotos",
+    s2_desc: "Se ainda não tiver os textos prontos, ajudamos a escrevê-los de forma clara e atrativa.",
+    s3_title: "Revise e publicamos",
+    s3_desc: "Enviamos um link privado para você aprovar, fazemos os ajustes finais e colocamos no ar.",
+    cta_title: "Vamos conversar sobre o site do seu negócio?",
+    cta_desc: "Resposta rápida sem compromisso pelo WhatsApp ou e-mail.",
+    cta_ws: "Chamar no WhatsApp",
+    cta_email: "Enviar E-mail",
+    footer_copy: "Oliver Digital Web — Todos os direitos reservados.",
+    footer_cookies: "Configurar Cookies",
+    cookie_text: "Utilizamos cookies técnicos próprios para lembrar seu idioma preferido e melhorar a navegação. Você pode aceitar ou recusar cookies não essenciais.",
+    cookie_reject: "Recusar",
+    cookie_accept: "Aceitar cookies",
+    ws_prefix: "Olá! Vi o catálogo da Oliver Digital Web e gostaria de falar sobre:"
+  },
+  en: {
+    brand_sub: "Web Studio & Conversion",
+    nav_diff: "Before vs. After",
+    nav_demos: "Demo Projects",
+    nav_prices: "Packages",
+    nav_process: "How It Works",
+    nav_cta: "WhatsApp",
+    pack_selected_tag: "✓ Selected",
+    selected_label: "Selected package:",
+    selected_cta: "Send selection on WhatsApp →",
+    hero_badge: "Tailored design • Fast loading • EU/Spain cookie ready",
+    hero_title: "We turn visitors into customers with modern, secure, fast websites.",
+    hero_desc: "Every business has its own identity. We build distinct designs per industry, mobile-ready, with direct WhatsApp contact and quality-checked (QA) before launch.",
+    hero_btn_demos: "View demo projects",
+    hero_btn_prices: "View packages & pricing",
+    demos_kicker: "EXAMPLE CATALOG",
+    demos_title: "Demo Projects",
+    demos_subtitle: "Demo models with distinct visual styles. Click any card to open and explore the full website.",
+    demo_badge: "Demo Project",
+    demo_cta: "Open full demo →",
+    g1_title: "01. Clinics & Health",
+    g1_desc: "Physiotherapy, dentists, psychologists, and health clinics.",
+    g2_title: "02. Restaurants",
+    g2_desc: "Digital menus, table bookings, location, and contact.",
+    g3_title: "03. Services & Renovations",
+    g3_desc: "Electricians, plumbers, renovations, and technical services.",
+    g4_title: "04. Independent Professionals",
+    g4_desc: "Personal trainers, consultants, and service providers.",
+    comp_kicker: "SECURITY & CONVERSION",
+    comp_title: "The mobile difference: Before vs. After",
+    comp_subtitle: "How we turn an outdated or insecure website into a clear page built to inspire trust and generate real inquiries.",
+    comp_bad_badge: "✕ Outdated or unoptimized site",
+    comp_bad_h: "WELCOME TO OUR OFFICIAL WEBSITE",
+    comp_bad_p: "Tiny text hard to read on mobile, no direct WhatsApp button, and a messy menu forcing visitors to pinch and zoom...",
+    comp_bad_form: "Long form that breaks on mobile",
+    comp_bad_1: "Visitors have to zoom in just to read",
+    comp_bad_2: "Slow loading and 'Not secure' browser warning",
+    comp_bad_3: "No quick WhatsApp or call button",
+    comp_good_badge: "✓ Optimized by Oliver Digital Web",
+    comp_good_tag: "Fast Response • Secure HTTPS",
+    comp_good_h: "Renovations & Services in 24h",
+    comp_good_p: "Clear quotes, real reviews, and one-tap contact from any phone.",
+    comp_good_btn: "Request quote on WhatsApp",
+    comp_good_1: "Crisp reading and instant load times on mobile",
+    comp_good_2: "SSL certificate (HTTPS) and cookie consent banner",
+    comp_good_3: "Quality-checked (QA) across devices before going live",
+    prices_kicker: "TRANSPARENT PRICING",
+    prices_title: "Web Development Packages",
+    prices_subtitle: "Transparent price ranges by scope. Every site is tested, mobile-ready, and includes a cookie notice.",
+    pack_btn: "Ask on WhatsApp",
+    p1_badge: "Quick start",
+    p1_title: "Landing Page",
+    p1_desc: "For businesses that need to present a service and capture leads.",
+    p1_f1: "Single page.",
+    p1_f2: "Responsive design.",
+    p1_f3: "Contact form or WhatsApp.",
+    p1_f4: "Basic SEO.",
+    p2_badge: "Main offer",
+    p2_title: "Professional Website",
+    p2_desc: "For companies wanting a complete digital presence.",
+    p2_f1: "Up to 5 pages.",
+    p2_f2: "Custom design.",
+    p2_f3: "Services and company overview.",
+    p2_f4: "Contact form.",
+    p2_f5: "Basic SEO.",
+    p3_badge: "Advanced project",
+    p3_title: "Premium Website",
+    p3_desc: "For businesses needing extra features.",
+    p3_f1: "Up to 8–10 pages.",
+    p3_f2: "More elaborate design.",
+    p3_f3: "Additional integrations.",
+    p3_f4: "Performance optimization.",
+    p3_f5: "Custom features per quote.",
+    proc_kicker: "SIMPLE PROCESS",
+    proc_title: "How to order your website?",
+    s1_title: "Pick a style and message us",
+    s1_desc: "Tell us via WhatsApp or email what your business does and which demo model you liked best.",
+    s2_title: "Send your copy and photos",
+    s2_desc: "If your copy isn't ready yet, we help write clear, engaging text for your visitors.",
+    s3_title: "Review and go live",
+    s3_desc: "We share a private preview link for your approval, apply final tweaks, and publish your site.",
+    cta_title: "Ready to talk about your business website?",
+    cta_desc: "Quick, no-obligation reply via WhatsApp or email.",
+    cta_ws: "Message on WhatsApp",
+    cta_email: "Send Email",
+    footer_copy: "Oliver Digital Web — All rights reserved.",
+    footer_cookies: "Cookie Settings",
+    cookie_text: "We use first-party technical cookies to remember your language choice and improve browsing. You can accept or reject non-essential cookies.",
+    cookie_reject: "Reject",
+    cookie_accept: "Accept cookies",
+    ws_prefix: "Hi! I saw the Oliver Digital Web catalog and would like to ask about:"
   }
 };
 
@@ -204,7 +284,7 @@ let currentLang = "es";
 
 function applyLanguage(lang) {
   currentLang = lang;
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === lang);
@@ -223,58 +303,64 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
 });
 
-function openWhatsApp(serviceName) {
-  const text =
-    currentLang === "pt"
-      ? `Olá Gutenberg! Vi o site da Oliver Tech & QA e gostaria de falar sobre: ${serviceName}.`
-      : `¡Hola Gutenberg! Vi la web de Oliver Tech & QA y me gustaría consultar sobre: ${serviceName}.`;
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener");
+let selectedPackageLabel = "Sitio Profesional (€449–599)";
+
+function selectPackage(cardElement) {
+  if (!cardElement) return;
+
+  document.querySelectorAll(".selectable-pack").forEach((card) => {
+    card.classList.remove("is-selected");
+  });
+
+  cardElement.classList.add("is-selected");
+  selectedPackageLabel = cardElement.getAttribute("data-pack-label") || selectedPackageLabel;
+
+  const summaryEl = document.getElementById("selectedPackName");
+  if (summaryEl) {
+    summaryEl.textContent = selectedPackageLabel;
+  }
 }
 
-const modal = document.getElementById("contactModal");
-const serviceInput = document.getElementById("leadService");
+function selectAndWhatsApp(cardElement) {
+  selectPackage(cardElement);
+  openWhatsApp(selectedPackageLabel);
+}
 
-function openModal(serviceLabel) {
+function openWhatsApp(topic) {
   const dict = translations[currentLang];
-  serviceInput.value = serviceLabel === "general" ? dict.default_service : serviceLabel;
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-}
-
-function closeModal() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-}
-
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) {
-    closeModal();
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal.classList.contains("open")) {
-    closeModal();
-  }
-});
-
-function submitLead(event) {
-  event.preventDefault();
-  const name = document.getElementById("leadName").value.trim();
-  const service = serviceInput.value.trim();
-  const msg = document.getElementById("leadMsg").value.trim();
-
-  const text =
-    currentLang === "pt"
-      ? `Olá Gutenberg! Sou *${name}*.\n*Interesse:* ${service}\n*Resumo:* ${msg || "Gostaria de alinhar detalhes."}`
-      : `¡Hola Gutenberg! Soy *${name}*.\n*Interés:* ${service}\n*Resumen:* ${msg || "Me gustaría comentar los detalles."}`;
-
+  const chosenTopic = topic && topic !== "Consulta General" && topic !== "Presupuesto Web"
+    ? topic
+    : selectedPackageLabel;
+  const text = `${dict.ws_prefix} ${chosenTopic}.`;
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   window.open(url, "_blank", "noopener");
-  closeModal();
-  event.target.reset();
 }
-document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+/* COOKIE BANNER LOGIC */
+const COOKIE_STORAGE_KEY = "oliver_cookie_consent";
+const cookieBanner = document.getElementById("cookieBanner");
+
+function initCookieBanner() {
+  const savedChoice = localStorage.getItem(COOKIE_STORAGE_KEY);
+  if (!savedChoice && cookieBanner) {
+    cookieBanner.classList.add("visible");
+  }
+}
+
+function handleCookieChoice(choice) {
+  localStorage.setItem(COOKIE_STORAGE_KEY, choice);
+  if (cookieBanner) {
+    cookieBanner.classList.remove("visible");
+  }
+}
+
+function resetCookies() {
+  localStorage.removeItem(COOKIE_STORAGE_KEY);
+  if (cookieBanner) {
+    cookieBanner.classList.add("visible");
+  }
+}
+
 applyLanguage(currentLang);
+initCookieBanner();
 document.getElementById("currentYear").textContent = new Date().getFullYear();
